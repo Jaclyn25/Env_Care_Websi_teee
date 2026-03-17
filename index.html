@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة رؤية البيئة المستدامة | نظام إدارة العمليات</title>
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 stroke=%22%234DB6AC%22 stroke-width=%228%22 fill=%22white%22/><path d=%22M30 50H70%22 stroke=%22%234DB6AC%22 stroke-width=%228%22 stroke-linecap=%22round%22/></svg>">
+    <!--Style -->
+    <link rel="stylesheet" href="css/style_dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Translations -->
+    <script src="js/translations.js"></script>
+    <style>
+        /* Language Support Styles */
+        .lang-en { display: none; }
+        html[lang="en"] .lang-ar { display: none !important; }
+        html[lang="en"] .lang-en { display: inline !important; }
+        html[lang="en"] .lang-en.d-block { display: block !important; }
+        
+        html[lang="en"] body {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+        }
+        
+        html[lang="ar"] body {
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+        }
+        
+        /* Language Toggle Button */
+        .lang-toggle-btn {
+            background: linear-gradient(135deg, #4DB6AC 0%, #00897B 100%);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .lang-toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(77, 182, 172, 0.3);
+        }
+
+        /* Additional Styles for New Features */
+        .nav-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #94A3B8;
+            letter-spacing: 1px;
+            margin: 20px 15px 10px;
+            font-weight: 700;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+        }
+
+        .custom-toast {
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast-success { border-right: 4px solid var(--success); }
+        .toast-error { border-right: 4px solid var(--danger); }
+        .toast-warning { border-right: 4px solid var(--warning); }
+
+        /* Form Styles */
+        .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            padding: 10px 15px;
+        }
+
+        /* RTL Dropdown Fix */
+        .form-select {
+            background-position: left 0.75rem center !important;
+            padding-left: 2.5rem !important;
+            padding-right: 1rem !important;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(77, 182, 172, 0.1);
+        }
+
+        /* Checklist Items */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #F8FAFC;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .checklist-item input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+        }
+
+        /* Status Colors */
+        .status-pending { background: #FEF3C7; color: #D97706; border: 1px solid #FCD34D; }
+        .status-done { background: #D1FAE5; color: #059669; border: 1px solid #6EE7B7; }
+        .status-canceled { background: #FEE2E2; color: #DC2626; border: 1px solid #FCA5A5; }
+
+        /* Active Toggle Switch */
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Data Table Enhancements */
+        .data-table {
+            width: 100%;
+        }
+
+        .data-table thead th {
+            background: #F8FAFC;
+            padding: 12px 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .data-table tbody td {
+            padding: 15px;
+            border-bottom: 1px solid #E2E8F0;
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr:hover {
+            background: #F8FAFC;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .btn-edit { background: #E0F2FE; color: #0284C7; }
+        .btn-edit:hover { background: #0284C7; color: white; }
+        .btn-delete { background: #FEE2E2; color: #DC2626; }
+        .btn-delete:hover { background: #DC2626; color: white; }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h5 {
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* QR Code Placeholder */
+        .qr-code {
+            width: 50px;
+            height: 50px;
+            background: #F1F5F9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        /* Schedule Timeline */
+        .timeline-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .timeline-time {
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .timeline-time .time {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Role Badge */
+        .role-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .role-manager { background: #DBEAFE; color: #1D4ED8; }
+        .role-worker { background: #E0E7FF; color: #4338CA; }
+        .role-supervisor { background: #FEF3C7; color: #D97706; }
+
+        /* Sidebar Scrollable */
+        .sidebar {
+            overflow-y: auto;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- TOAST NOTIFICATIONS CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <div class="d-md-none text-end p-2">
+            <button class="btn-close" onclick="toggleSidebar()"></button>
+        </div>
+        <div class="brand">
+            <svg style="width:35px;" viewBox="0 0 100 100" fill="none">
+                <path d="M 91.6 32.8 A 45 45 0 1 0 91.6 67.2" stroke="#4DB6AC" stroke-width="8" fill="none" stroke-linecap="round" />
+                <path d="M30 50H70" stroke="#4DB6AC" stroke-width="8" stroke-linecap="round" />
+            </svg>
+            <div class="d-flex flex-column">
+                <span class="fw-bold lang-ar" style="color:var(--text-main); font-size: 0.9rem;">شركة رؤية البيئة المستدامة</span>
+                <span class="fw-bold lang-en" style="color:var(--text-main); font-size: 0.9rem;">EnvCare Company</span>
+                <span class="fw-bold" style="color:var(--text-main); font-size: 0.6rem;">Company ruyat albeeah almustadamah</span>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="nav-item active" onclick="showView('dashboard')"><i class="fas fa-th-large"></i> <span class="lang-ar">لوحة التحكم</span><span class="lang-en">Dashboard</span></div>
+
+        <!-- Location Management Section -->
+        <div class="nav-section-title"><span class="lang-ar">إدارة المواقع</span><span class="lang-en">Location Management</span></div>
+        <div class="nav-item" onclick="showView('branches')"><i class="fas fa-building"></i> <span class="lang-ar">الفروع</span><span class="lang-en">Branches</span></div>
+        <div class="nav-item" onclick="showView('floors')"><i class="fas fa-layer-group"></i> <span class="lang-ar">الأدوار</span><span class="lang-en">Floors</span></div>
+        <div class="nav-item" onclick="showView('rooms')"><i class="fas fa-door-open"></i> <span class="lang-ar">الغرف</span><span class="lang-en">Rooms</span></div>
+
+        <!-- Human Resources Section -->
+        <div class="nav-section-title"><span class="lang-ar">الموارد البشرية</span><span class="lang-en">Human Resources</span></div>
+        <div class="nav-item" onclick="showView('employees')"><i class="fas fa-users"></i> <span class="lang-ar">الموظفين</span><span class="lang-en">Employees</span></div>
+
+        <!-- Operations Section -->
+        <div class="nav-section-title"><span class="lang-ar">إدارة العمليات</span><span class="lang-en">Operations</span></div>
+        <div class="nav-item" onclick="showView('templates')"><i class="fas fa-clipboard-list"></i> <span class="lang-ar">قوالب المهام</span><span class="lang-en">Task Templates</span></div>
+        <div class="nav-item" onclick="showView('schedules')"><i class="fas fa-calendar-alt"></i> <span class="lang-ar">الجداول الزمنية</span><span class="lang-en">Schedules</span></div>
+        <div class="nav-item" onclick="showView('tasks')"><i class="fas fa-tasks"></i> <span class="lang-ar">مهام الموظفين</span><span class="lang-en">Employee Tasks</span></div>
+
+        <div class="mt-auto pt-3 border-top">
+            <div class="nav-item" onclick="window.location.href='home.html'"><i class="fas fa-home"></i> <span class="lang-ar">الصفحة الرئيسية</span><span class="lang-en">Home Page</span></div>
+            <div class="nav-item text-danger"><i class="fas fa-sign-out-alt"></i> <span class="lang-ar">تسجيل خروج</span><span class="lang-en">Logout</span></div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <button class="btn btn-primary d-md-none m-2" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i> <span class="lang-ar">القائمة</span><span class="lang-en">Menu</span>
+        </button>
+
+        <!-- HEADER -->
+        <header class="top-header">
+            <div>
+                <h4 class="fw-bold m-0" id="page-title"><span class="lang-ar">لوحة التحكم</span><span class="lang-en">Dashboard</span></h4>
+                <p class="text-muted small m-0" id="page-subtitle"><span class="lang-ar">نظرة عامة على سير العمل</span><span class="lang-en">Workflow Overview</span></p>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Language Toggle -->
+                <button class="lang-toggle-btn" onclick="toggleDashboardLanguage()">
+                    <i class="fas fa-globe"></i>
+                    <span class="lang-ar">EN</span><span class="lang-en">عربي</span>
+                </button>
+                <!-- Notifications -->
+                <div class="dropdown">
+                    <div class="bg-white p-2 rounded-circle border cursor-pointer position-relative" data-bs-toggle="dropdown">
+                        <i class="far fa-bell"></i>
+                        <span class="position-absolute top-0 start-0 translate-middle badge rounded-pill bg-danger" style="font-size:0.5rem;">3</span>
+                    </div>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-2" style="width: 300px;">
+                        <li><h6 class="dropdown-header fw-bold"><span class="lang-ar">الإشعارات</span><span class="lang-en">Notifications</span></h6></li>
+                        <li>
+                            <a class="dropdown-item rounded d-flex align-items-center gap-2 p-2 mb-1" href="#">
+                                <div class="bg-success bg-opacity-10 text-success p-2 rounded"><i class="fas fa-check"></i></div>
+                                <div><small class="fw-bold d-block"><span class="lang-ar">تم إضافة فرع جديد</span><span class="lang-en">New branch added</span></small><small class="text-muted"><span class="lang-ar">قبل 5 دقائق</span><span class="lang-en">5 min ago</span></small></div>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item rounded d-flex align-items-center gap-2 p-2" href="#">
+                                <div class="bg-warning bg-opacity-10 text-warning p-2 rounded"><i class="fas fa-clock"></i></div>
+                                <div><small class="fw-bold d-block"><span class="lang-ar">مهمة متأخرة</span><span class="lang-en">Late task</span></small><small class="text-muted"><span class="lang-ar">قبل 10 دقائق</span><span class="lang-en">10 min ago</span></small></div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <img src="https://ui-avatars.com/api/?name=Admin&background=4DB6AC&color=fff" class="rounded-circle" width="40">
+            </div>
+        </header>
+
+        <!-- ============================================ -->
+        <!-- VIEW 1: DASHBOARD -->
+        <!-- ============================================ -->
+        <div id="view-dashboard" class="view-section">
+            <!-- KPI Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <div class="kpi-title"><i class="fas fa-building me-2 text-primary"></i><span class="lang-ar">إجمالي الفروع</span><span class="lang-en">Total Branches</span></div>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <div class="kpi-value" id="kpi-branches">0</div>
+                            <span class="badge bg-success bg-opacity-10 text-success"><i class="fas fa-arrow-up me-1"></i><span class="lang-ar">نشط</span><span class="lang-en">Active</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <div class="kpi-title"><i class="fas fa-users me-2 text-info"></i><span class="lang-ar">الموظفين</span><span class="lang-en">Employees</span></div>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <div class="kpi-value text-info" id="kpi-employees">0</div>
+                            <i class="fas fa-user-tie text-info opacity-25 fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <div class="kpi-title"><i class="fas fa-tasks me-2 text-warning"></i><span class="lang-ar">المهام قيد التنفيذ</span><span class="lang-en">Pending Tasks</span></div>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <div class="kpi-value text-warning" id="kpi-pending">0</div>
+                            <span class="status-badge status-warning"><span class="lang-ar">قيد الانتظار</span><span class="lang-en">Pending</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card">
+                        <div class="kpi-title"><i class="fas fa-check-double me-2 text-success"></i><span class="lang-ar">المهام المكتملة</span><span class="lang-en">Completed Tasks</span></div>
+                        <div class="d-flex justify-content-between align-items-end">
+                            <div class="kpi-value text-success" id="kpi-completed">0</div>
+                            <i class="fas fa-trophy text-success opacity-25 fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Chart -->
+                <div class="col-lg-8">
+                    <div class="kpi-card p-4">
+                        <div class="d-flex justify-content-between mb-4">
+                            <h6 class="fw-bold"><span class="lang-ar">تحليل المهام (أسبوعياً)</span><span class="lang-en">Task Analysis (Weekly)</span></h6>
+                            <select class="form-select form-select-sm w-auto border-0 bg-light" id="weekSelect">
+                                <option value="this_week" data-i18n="this_week"></option>
+                                <option value="last_week" data-i18n="last_week"></option>
+                            </select>
+                        </div>
+                        <div style="height: 300px;"><canvas id="mainChart"></canvas></div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="col-lg-4">
+                    <div class="kpi-card p-0 overflow-hidden">
+                        <div class="p-3 border-bottom bg-light">
+                            <h6 class="fw-bold m-0"><i class="fas fa-history me-2"></i><span class="lang-ar">آخر النشاطات</span><span class="lang-en">Recent Activities</span></h6>
+                        </div>
+                        <div id="recentActivities">
+                            <div class="alert-widget-item">
+                                <div class="alert-icon bg-success bg-opacity-10 text-success"><i class="fas fa-plus"></i></div>
+                                <div>
+                                    <h6 class="fw-bold small m-0"><span class="lang-ar">تم إضافة موظف جديد</span><span class="lang-en">New employee added</span></h6>
+                                    <p class="text-xs text-muted m-0"><span class="lang-ar">أحمد محمد - قبل 10 دقائق</span><span class="lang-en">Ahmed Mohammed - 10 min ago</span></p>
+                                </div>
+                            </div>
+                            <div class="alert-widget-item">
+                                <div class="alert-icon bg-primary bg-opacity-10 text-primary"><i class="fas fa-check"></i></div>
+                                <div>
+                                    <h6 class="fw-bold small m-0"><span class="lang-ar">تم إكمال مهمة</span><span class="lang-en">Task completed</span></h6>
+                                    <p class="text-xs text-muted m-0"><span class="lang-ar">تنظيف الطابق الثاني - قبل 30 دقيقة</span><span class="lang-en">Floor 2 cleaning - 30 min ago</span></p>
+                                </div>
+                            </div>
+                            <div class="alert-widget-item">
+                                <div class="alert-icon bg-warning bg-opacity-10 text-warning"><i class="fas fa-clock"></i></div>
+                                <div>
+                                    <h6 class="fw-bold small m-0"><span class="lang-ar">مهمة جديدة مجدولة</span><span class="lang-en">New task scheduled</span></h6>
+                                    <p class="text-xs text-muted m-0"><span class="lang-ar">تعقيم الحمامات - قبل ساعة</span><span class="lang-en">Bathroom sanitization - 1 hour ago</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- VIEW 2: BRANCHES (الفروع) -->
+        <!-- ============================================ -->
+        <div id="view-branches" class="view-section" style="display:none;">
+            <div class="page-header">
+                <h5><i class="fas fa-building me-2 text-primary"></i><span class="lang-ar">إدارة الفروع</span><span class="lang-en">Branches Management</span></h5>
+                <button class="action-btn" data-bs-toggle="modal" data-bs-target="#branchModal" onclick="resetBranchForm()">
+                    <i class="fas fa-plus me-2"></i><span class="lang-ar">إضافة فرع</span><span class="lang-en">Add Branch</span>
+                </button>
+            </div>
+            <div class="kpi-card p-0">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th><span class="lang-ar">المدينة</span><span class="lang-en">City</span></th>
+                                <th><span class="lang-ar">اسم الفرع (عربي)</span><span class="lang-en">Branch Name (AR)</span></th>
+                                <th><span class="lang-ar">اسم الفرع (إنجليزي)</span><span class="lang-en">Branch Name (EN)</span></th>
+                                <th><span class="lang-ar">الإحداثيات</span><span class="lang-en">Coordinates</span></th>
+                                <th><span class="lang-ar">الحالة</span><span class="lang-en">Status</span></th>
+                                <th><span class="lang-ar">الإجراءات</span><span class="lang-en">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="branchesTableBody">
+                            <!-- Data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center p-4" id="branchesEmpty">
+                    <i class="fas fa-building fa-3x text-muted mb-3"></i>
+                    <p class="text-muted"><span class="lang-ar">لا توجد فروع مضافة. ابدأ بإضافة فرع جديد.</span><span class="lang-en">No branches added. Start by adding a new branch.</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- VIEW 3: FLOORS (الأدوار) -->
+        <!-- ============================================ -->
+        <div id="view-floors" class="view-section" style="display:none;">
+            <div class="page-header">
+                <h5><i class="fas fa-layer-group me-2 text-primary"></i><span class="lang-ar">إدارة الأدوار</span><span class="lang-en">Floors Management</span></h5>
+                <button class="action-btn" data-bs-toggle="modal" data-bs-target="#floorModal" onclick="resetFloorForm()">
+                    <i class="fas fa-plus me-2"></i><span class="lang-ar">إضافة دور</span><span class="lang-en">Add Floor</span>
+                </button>
+            </div>
+            <div class="kpi-card p-0">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th><span class="lang-ar">المدينة</span><span class="lang-en">City</span></th>
+                                <th><span class="lang-ar">الفرع</span><span class="lang-en">Branch</span></th>
+                                <th><span class="lang-ar">اسم الدور</span><span class="lang-en">Floor Name</span></th>
+                                <th><span class="lang-ar">عدد الغرف</span><span class="lang-en">Rooms</span></th>
+                                <th><span class="lang-ar">الإجراءات</span><span class="lang-en">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="floorsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center p-4" id="floorsEmpty">
+                    <i class="fas fa-layer-group fa-3x text-muted mb-3"></i>
+                    <p class="text-muted"><span class="lang-ar">لا توجد أدوار مضافة. أضف فروعاً أولاً ثم أضف الأدوار.</span><span class="lang-en">No floors added. Add branches first, then add floors.</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- VIEW 4: ROOMS (الغرف) -->
+        <!-- ============================================ -->
+        <div id="view-rooms" class="view-section" style="display:none;">
+            <div class="page-header">
+                <h5><i class="fas fa-door-open me-2 text-primary"></i><span class="lang-ar">إدارة الغرف</span><span class="lang-en">Rooms Management</span></h5>
+                <button class="action-btn" data-bs-toggle="modal" data-bs-target="#roomModal" onclick="resetRoomForm()">
+                    <i class="fas fa-plus me-2"></i><span class="lang-ar">إضافة غرفة</span><span class="lang-en">Add Room</span>
+                </button>
+            </div>
+            <div class="kpi-card p-0">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th><span class="lang-ar">الموقع</span><span class="lang-en">Location</span></th>
+                                <th><span class="lang-ar">اسم الغرفة</span><span class="lang-en">Room Name</span></th>
+                                <th><span class="lang-ar">نوع الغرفة</span><span class="lang-en">Room Type</span></th>
+                                <th><span class="lang-ar">رمز QR</span><span class="lang-en">QR Code</span></th>
+                                <th><span class="lang-ar">الإجراءات</span><span class="lang-en">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center p-4" id="roomsEmpty">
+                    <i class="fas fa-door-open fa-3x text-muted mb-3"></i>
+                    <p class="text-muted"><span class="lang-ar">لا توجد غرف مضافة. أضف أدواراً أولاً ثم أضف الغرف.</span><span class="lang-en">No rooms added. Add floors first, then add rooms.</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- VIEW 5: EMPLOYEES (الموظفين) -->
+        <!-- ============================================ -->
+        <div id="view-employees" class="view-section" style="display:none;">
+            <div class="page-header">
+                <h5><i class="fas fa-users me-2 text-primary"></i><span class="lang-ar">إدارة الموظفين</span><span class="lang-en">Employees Management</span></h5>
+                <button class="action-btn" data-bs-toggle="modal" data-bs-target="#employeeModal" onclick="resetEmployeeForm()">
+                    <i class="fas fa-plus me-2"></i><span class="lang-ar">إضافة موظف</span><span class="lang-en">Add Employee</span>
+                </button>
+            </div>
+            <div class="kpi-card p-0">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th><span class="lang-ar">الاسم</span><span class="lang-en">Name</span></th>
+                                <th><span class="lang-ar">رقم الهوية</span><span class="lang-en">ID Number</span></th>
+                                <th><span class="lang-ar">البريد الإلكتروني</span><span class="lang-en">Email</span></th>
+                                <th><span class="lang-ar">الدور الوظيفي</span><span class="lang-en">Role</span></th>
+                                <th><span class="lang-ar">رقم الجوال</span><span class="lang-en">Phone</span></th>
+                                <th><span class="lang-ar">الإجراءات</span><span class="lang-en">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center p-4" id="employeesEmpty">
+                    <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                    <p class="text-muted"><span class="lang-ar">لا يوجد موظفين مضافين. ابدأ بإضافة موظف جديد.</span><span class="lang-en">No employees added. Start by adding a new employee.</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- VIEW 6: TASK TEMPLATES (قوالب المهام) -->
+        <!-- ============================================ -->
+        <div id="view-templates" class="view-section" style="display:none;">
+            <div class="page-header">
+                <h5><i class="fas fa-clipboard-list me-2 text-primary"></i><span class="lang-ar">قوالب المهام</span><span class="lang-en">Task Templates</span></h5>
+                <button class="action-btn" data-bs-toggle="modal" data-bs-target="#templateModal" onclick="resetTemplateForm()">
+                    <i class="fas fa-plus me-2"></i><span class="lang-ar">إضافة قالب</span><span class="lang-en">Add Template</span>
+                </button>
+            </div>
+            <div class="kpi-card p-0">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th><span class="lang-ar">اسم المهمة</span><span class="lang-en">Task Name</span></th>
+                                <th><span class="lang-ar">المدة المتوقعة</span><span class="lang-en">Duration</span></th>
+                                <th><span class="lang-ar">صورة مطلوبة</span><span class="lang-en">Photo</span></th>
+                                <th><span class="lang-ar">فيديو مطلوب</span><span class="lang-en">Video</span></th>
+                                <th><span class="lang-ar">قائمة التحقق</span><span class="lang-en">Checklist</span></th>
+                                <th><span class="lang-ar">الإجراءات</span><span class="lang-en">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="templatesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center p-4" id="templatesEmpty">
+                    <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+                    <p class="text-muted"><span class="lang-ar">لا توجد قوالب مهام. ابدأ بإنشاء قالب مهمة جديد.</span><span class="lang-en">No task templates. Start by creating a new template.</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- VIEW 7: SCHEDULES (الجداول الزمنية) -->
+        <!-- ============================================ -->
+        <div id="view-schedules" class="view-section" style="display:none;">
+            <div class="page-header">
+                <h5><i class="fas fa-calendar-alt me-2 text-primary"></i><span class="lang-ar">الجداول الزمنية</span><span class="lang-en">Schedules</span></h5>
+                <button class="action-btn" data-bs-toggle="modal" data-bs-target="#scheduleModal" onclick="resetScheduleForm()">
+                    <i class="fas fa-plus me-2"></i><span class="lang-ar">إضافة جدول</span><span class="lang-en">Add Schedule</span>
+                </button>
+            </div>
+            <div class="kpi-card p-0">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th><span class="lang-ar">الموقع</span><span class="lang-en">Location</span></th>
+                                <th><span class="lang-ar">المهمة</span><span class="lang-en">Task</span></th>
+                                <th><span class="lang-ar">الموظف</span><span class="lang-en">Employee</span></th>
+                                <th><span class="lang-ar">وقت البدء</span><span class="lang-en">Start</span></th>
+                                <th><span class="lang-ar">وقت الانتهاء</span><span class="lang-en">End</span></th>
+                                <th><span class="lang-ar">التكرار</span><span class="lang-en">Recurrence</span></th>
+                                <th><span class="lang-ar">الإجراءات</span><span class="lang-en">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedulesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center p-4" id="schedulesEmpty">
+                    <i class="fas fa-calendar-alt fa-3x text-muted mb-3"></i>
+                    <p class="text-muted"><span class="lang-ar">لا توجد جداول زمنية. أضف قوالب مهام وموظفين أولاً.</span><span class="lang-en">No schedules. Add task templates and employees first.</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- VIEW 8: EMPLOYEE TASKS (مهام الموظفين) -->
+        <!-- ============================================ -->
+        <div id="view-tasks" class="view-section" style="display:none;">
+            <div class="page-header">
+                <h5><i class="fas fa-tasks me-2 text-primary"></i><span class="lang-ar">مهام الموظفين</span><span class="lang-en">Employee Tasks</span></h5>
+                <div class="d-flex gap-2">
+                    <select class="form-select form-select-sm" style="width: auto;" id="filterTaskStatus" onchange="filterTasks()">
+                        <option value="all" data-i18n="label_all_statuses"></option>
+                        <option value="pending" data-i18n="status_pending"></option>
+                        <option value="done" data-i18n="status_done"></option>
+                        <option value="canceled" data-i18n="status_canceled"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="kpi-card p-0">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th><span class="lang-ar">الموقع</span><span class="lang-en">Location</span></th>
+                                <th><span class="lang-ar">الموظف المسؤول</span><span class="lang-en">Employee</span></th>
+                                <th><span class="lang-ar">اسم المهمة</span><span class="lang-en">Task Name</span></th>
+                                <th><span class="lang-ar">الوقت</span><span class="lang-en">Time</span></th>
+                                <th><span class="lang-ar">الحالة</span><span class="lang-en">Status</span></th>
+                                <th><span class="lang-ar">تغيير الحالة</span><span class="lang-en">Change Status</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasksTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center p-4" id="tasksEmpty">
+                    <i class="fas fa-tasks fa-3x text-muted mb-3"></i>
+                    <p class="text-muted"><span class="lang-ar">لا توجد مهام. أضف جداول زمنية لإنشاء المهام.</span><span class="lang-en">No tasks. Add schedules to create tasks.</span></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================ -->
+    <!-- MODALS -->
+    <!-- ============================================ -->
+
+    <!-- BRANCH MODAL -->
+    <div class="modal fade" id="branchModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-building me-2 text-primary"></i><span class="lang-ar">إضافة فرع جديد</span><span class="lang-en">Add New Branch</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="branchForm" onsubmit="saveBranch(event)">
+                        <input type="hidden" id="branchId">
+                        <div class="mb-3">
+                            <label class="form-label"><span class="lang-ar">المدينة</span><span class="lang-en">City</span></label>
+                            <select class="form-select" id="branchCity" required>
+                                <option value=""><span class="lang-ar">اختر المدينة...</span><span class="lang-en">Select City...</span></option>
+                                <option value="الرياض">الرياض / Riyadh</option>
+                                <option value="جدة">جدة / Jeddah</option>
+                                <option value="الدمام">الدمام / Dammam</option>
+                                <option value="مكة المكرمة">مكة المكرمة / Makkah</option>
+                                <option value="المدينة المنورة">المدينة المنورة / Madinah</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">اسم الفرع (عربي)</span><span class="lang-en">Branch Name (Arabic)</span></label>
+                                <input type="text" class="form-control" id="branchNameAr" placeholder="مثال: المقر الرئيسي" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">اسم الفرع (English)</span><span class="lang-en">Branch Name (English)</span></label>
+                                <input type="text" class="form-control" id="branchNameEn" placeholder="e.g. Headquarters" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">خط العرض (Latitude)</span><span class="lang-en">Latitude</span></label>
+                                <input type="text" class="form-control" id="branchLat" placeholder="24.7136">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">خط الطول (Longitude)</span><span class="lang-en">Longitude</span></label>
+                                <input type="text" class="form-control" id="branchLng" placeholder="46.6753">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="branchActive" checked>
+                                <label class="form-check-label" for="branchActive"><span class="lang-ar">الفرع نشط</span><span class="lang-en">Branch Active</span></label>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><span class="lang-ar">حفظ الفرع</span><span class="lang-en">Save Branch</span></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOOR MODAL -->
+    <div class="modal fade" id="floorModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-layer-group me-2 text-primary"></i><span class="lang-ar">إضافة دور جديد</span><span class="lang-en">Add New Floor</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="floorForm" onsubmit="saveFloor(event)">
+                        <input type="hidden" id="floorId">
+                        <div class="mb-3">
+                            <label class="form-label"><span class="lang-ar">المدينة</span><span class="lang-en">City</span></label>
+                            <select class="form-select" id="floorCity" required onchange="updateFloorBranches()">
+                                <option value=""><span class="lang-ar">اختر المدينة...</span><span class="lang-en">Select City...</span></option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><span class="lang-ar">الفرع</span><span class="lang-en">Branch</span></label>
+                            <select class="form-select" id="floorBranch" required>
+                                <option value=""><span class="lang-ar">اختر الفرع...</span><span class="lang-en">Select Branch...</span></option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><span class="lang-ar">اسم الدور</span><span class="lang-en">Floor Name</span></label>
+                            <input type="text" class="form-control" id="floorName" placeholder="مثال: الدور الأرضي / e.g. Ground Floor" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><span class="lang-ar">حفظ الدور</span><span class="lang-en">Save Floor</span></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROOM MODAL -->
+    <div class="modal fade" id="roomModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-door-open me-2 text-primary"></i><span class="lang-ar">إضافة غرفة جديدة</span><span class="lang-en">Add New Room</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="roomForm" onsubmit="saveRoom(event)">
+                        <input type="hidden" id="roomId">
+                        <div class="mb-3">
+                            <label class="form-label"><span class="lang-ar">المدينة</span><span class="lang-en">City</span></label>
+                            <select class="form-select" id="roomCity" required onchange="updateRoomBranches()">
+                                <option value=""><span class="lang-ar">اختر المدينة...</span><span class="lang-en">Select City...</span></option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><span class="lang-ar">الفرع</span><span class="lang-en">Branch</span></label>
+                            <select class="form-select" id="roomBranch" required onchange="updateRoomFloors()">
+                                <option value=""><span class="lang-ar">اختر الفرع...</span><span class="lang-en">Select Branch...</span></option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><span class="lang-ar">الدور</span><span class="lang-en">Floor</span></label>
+                            <select class="form-select" id="roomFloor" required>
+                                <option value=""><span class="lang-ar">اختر الدور...</span><span class="lang-en">Select Floor...</span></option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">اسم الغرفة</span><span class="lang-en">Room Name</span></label>
+                                <input type="text" class="form-control" id="roomName" placeholder="مثال: مكتب 101 / e.g. Office 101" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">نوع الغرفة</span><span class="lang-en">Room Type</span></label>
+                                <select class="form-select" id="roomType" required>
+                                    <option value=""><span class="lang-ar">اختر النوع...</span><span class="lang-en">Select Type...</span></option>
+                                    <option value="مكتب">مكتب / Office</option>
+                                    <option value="حمام">حمام / Bathroom</option>
+                                    <option value="قاعة اجتماعات">قاعة اجتماعات / Meeting Room</option>
+                                    <option value="مطبخ">مطبخ / Kitchen</option>
+                                    <option value="مستودع">مستودع / Storage</option>
+                                    <option value="ممر">ممر / Corridor</option>
+                                    <option value="استقبال">استقبال / Reception</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><span class="lang-ar">حفظ الغرفة</span><span class="lang-en">Save Room</span></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EMPLOYEE MODAL -->
+    <div class="modal fade" id="employeeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-user-plus me-2 text-primary"></i><span class="lang-ar">إضافة موظف جديد</span><span class="lang-en">Add New Employee</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="employeeForm" onsubmit="saveEmployee(event)">
+                        <input type="hidden" id="employeeId">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">الاسم الكامل</span><span class="lang-en">Full Name</span></label>
+                                <input type="text" class="form-control" id="employeeName" placeholder="أحمد محمد / John Smith" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">رقم الهوية</span><span class="lang-en">ID Number</span></label>
+                                <input type="text" class="form-control" id="employeeIdNum" placeholder="1234567890" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">البريد الإلكتروني</span><span class="lang-en">Email Address</span></label>
+                                <input type="email" class="form-control" id="employeeEmail" placeholder="email@example.com" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">رقم الجوال</span><span class="lang-en">Phone Number</span></label>
+                                <input type="tel" class="form-control" id="employeePhone" placeholder="05xxxxxxxx" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">الدور الوظيفي</span><span class="lang-en">Job Role</span></label>
+                                <select class="form-select" id="employeeRole" required>
+                                    <option value=""><span class="lang-ar">اختر الدور...</span><span class="lang-en">Select Role...</span></option>
+                                    <option value="مدير">مدير / Manager</option>
+                                    <option value="مشرف">مشرف / Supervisor</option>
+                                    <option value="عامل">عامل / Worker</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">كلمة المرور للنظام</span><span class="lang-en">System Password</span></label>
+                                <input type="password" class="form-control" id="employeePassword" placeholder="******" required>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><span class="lang-ar">حفظ الموظف</span><span class="lang-en">Save Employee</span></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK TEMPLATE MODAL -->
+    <div class="modal fade" id="templateModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-clipboard-list me-2 text-primary"></i><span class="lang-ar">إنشاء قالب مهمة</span><span class="lang-en">Create Task Template</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="templateForm" onsubmit="saveTemplate(event)">
+                        <input type="hidden" id="templateId">
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label class="form-label"><span class="lang-ar">اسم المهمة</span><span class="lang-en">Task Name</span></label>
+                                <input type="text" class="form-control" id="templateName" placeholder="مثال: تنظيف شامل / e.g. Deep Cleaning" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label"><span class="lang-ar">المدة المتوقعة (دقيقة)</span><span class="lang-en">Duration (min)</span></label>
+                                <input type="number" class="form-control" id="templateDuration" placeholder="30" min="1" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="templatePhoto">
+                                    <label class="form-check-label" for="templatePhoto">
+                                        <i class="fas fa-camera me-2"></i><span class="lang-ar">صورة مطلوبة بعد الإنجاز</span><span class="lang-en">Photo Required</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="templateVideo">
+                                    <label class="form-check-label" for="templateVideo">
+                                        <i class="fas fa-video me-2"></i><span class="lang-ar">فيديو مطلوب بعد الإنجاز</span><span class="lang-en">Video Required</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><span class="lang-ar">قائمة التحقق (Checklist)</span><span class="lang-en">Checklist</span></label>
+                            <div id="checklistContainer">
+                                <!-- Checklist items will be added here -->
+                            </div>
+                            <button type="button" class="btn btn-outline-primary btn-sm mt-2" onclick="addChecklistItem()">
+                                <i class="fas fa-plus me-1"></i><span class="lang-ar">إضافة خطوة</span><span class="lang-en">Add Step</span>
+                            </button>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><span class="lang-ar">حفظ القالب</span><span class="lang-en">Save Template</span></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCHEDULE MODAL -->
+    <div class="modal fade" id="scheduleModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-calendar-plus me-2 text-primary"></i><span class="lang-ar">إضافة جدول زمني</span><span class="lang-en">Add Schedule</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="scheduleForm" onsubmit="saveSchedule(event)">
+                        <input type="hidden" id="scheduleId">
+                        
+                        <!-- Location Selection -->
+                        <div class="card mb-3">
+                            <div class="card-header bg-light py-2">
+                                <h6 class="m-0 fw-bold"><i class="fas fa-map-marker-alt me-2"></i><span class="lang-ar">تحديد الموقع</span><span class="lang-en">Select Location</span></h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label"><span class="lang-ar">المدينة</span><span class="lang-en">City</span></label>
+                                        <select class="form-select" id="scheduleCity" required onchange="updateScheduleBranches()">
+                                            <option value=""><span class="lang-ar">اختر المدينة...</span><span class="lang-en">Select City...</span></option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label"><span class="lang-ar">الفرع</span><span class="lang-en">Branch</span></label>
+                                        <select class="form-select" id="scheduleBranch" required onchange="updateScheduleFloors()">
+                                            <option value=""><span class="lang-ar">اختر الفرع...</span><span class="lang-en">Select Branch...</span></option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label"><span class="lang-ar">الدور</span><span class="lang-en">Floor</span></label>
+                                        <select class="form-select" id="scheduleFloor" required onchange="updateScheduleRooms()">
+                                            <option value=""><span class="lang-ar">اختر الدور...</span><span class="lang-en">Select Floor...</span></option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label"><span class="lang-ar">الغرفة</span><span class="lang-en">Room</span></label>
+                                        <select class="form-select" id="scheduleRoom" required>
+                                            <option value=""><span class="lang-ar">اختر الغرفة...</span><span class="lang-en">Select Room...</span></option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Task & Employee -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">قالب المهمة</span><span class="lang-en">Task Template</span></label>
+                                <select class="form-select" id="scheduleTemplate" required>
+                                    <option value=""><span class="lang-ar">اختر المهمة...</span><span class="lang-en">Select Task...</span></option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">الموظف المسؤول</span><span class="lang-en">Responsible Employee</span></label>
+                                <select class="form-select" id="scheduleEmployee" required>
+                                    <option value=""><span class="lang-ar">اختر الموظف...</span><span class="lang-en">Select Employee...</span></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Time -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">وقت البدء</span><span class="lang-en">Start Time</span></label>
+                                <input type="time" class="form-control" id="scheduleStartTime" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">وقت الانتهاء</span><span class="lang-en">End Time</span></label>
+                                <input type="time" class="form-control" id="scheduleEndTime" required>
+                            </div>
+                        </div>
+
+                        <!-- Recurrence -->
+                        <div class="mb-3">
+                            <label class="form-label"><span class="lang-ar">التكرار</span><span class="lang-en">Recurrence</span></label>
+                            <select class="form-select" id="scheduleRecurrence" required>
+                                <option value="once" data-i18n="recurrence_once"></option>
+                                <option value="daily" data-i18n="recurrence_daily"></option>
+                                <option value="hourly" data-i18n="recurrence_hourly"></option>
+                                <option value="weekly" data-i18n="recurrence_weekly"></option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><span class="lang-ar">حفظ الجدول</span><span class="lang-en">Save Schedule</span></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/dashborad.js"></script>
+    <script>
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof initLanguage === 'function') {
+                initLanguage();
+            }
+        });
+    </script>
+</body>
+
+</html>

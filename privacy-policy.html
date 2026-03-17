@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياسة الخصوصية | شركة رؤية البيئة المستدامة</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 stroke=%22%234DB6AC%22 stroke-width=%228%22 fill=%22white%22/><path d=%22M30 50H70%22 stroke=%22%234DB6AC%22 stroke-width=%228%22 stroke-linecap=%22round%22/></svg>">
+
+    <style>
+        :root {
+            --primary-color: #4DB6AC;
+            --primary-dark: #00897B;
+            --secondary-color: #004D40;
+            --text-dark: #334155;
+            --light-bg: #E0F2F1;
+            --navbar-height: 80px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            color: var(--text-dark);
+            background: #fff;
+            line-height: 1.8;
+        }
+
+        body[lang="en"] {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+        }
+
+        .lang-en { display: none; }
+        body[lang="en"] .lang-ar { display: none; }
+        body[lang="en"] .lang-en { display: block; }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            height: var(--navbar-height);
+        }
+
+        .logo-svg {
+            width: 45px;
+            height: 45px;
+        }
+
+        .brand-text {
+            line-height: 1;
+            margin: 0 10px;
+        }
+
+        .brand-text .sub {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+            font-weight: bold;
+            display: block;
+        }
+
+        .brand-text .main {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+        }
+
+        /* Hero Header */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            padding: 120px 0 60px;
+            color: white;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .page-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .page-hero .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 60px 0;
+        }
+
+        .policy-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .section-number {
+            width: 40px;
+            height: 40px;
+            background: var(--light-bg);
+            color: var(--primary-dark);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .policy-section {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 25px 0;
+        }
+
+        .policy-section:last-child {
+            border-bottom: none;
+        }
+
+        .policy-section h3 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .policy-section p, .policy-section li {
+            color: #64748b;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .policy-section ul {
+            padding-right: 20px;
+            padding-left: 20px;
+        }
+
+        .policy-section ul li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .highlight-box {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border-right: 4px solid var(--primary-color);
+            margin: 15px 0;
+        }
+
+        body[lang="en"] .highlight-box {
+            border-right: none;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .contact-box h4 {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .contact-box a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Table of Contents */
+        .toc-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 25px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .toc-card h5 {
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .toc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc-list li {
+            margin-bottom: 8px;
+        }
+
+        .toc-list a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .toc-list a:hover {
+            background: var(--light-bg);
+            color: var(--primary-dark);
+        }
+
+        .toc-list .num {
+            width: 24px;
+            height: 24px;
+            background: var(--light-bg);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* Back to Home Button */
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(77, 182, 172, 0.4);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-btn:hover {
+            background: var(--primary-dark);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        body[lang="en"] .back-btn {
+            left: auto;
+            right: 30px;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            position: fixed;
+            top: 100px;
+            left: 30px;
+            z-index: 1000;
+        }
+
+        body[lang="en"] .lang-switch {
+            left: auto;
+            right: 30px;
+        }
+
+        @media (max-width: 991px) {
+            .toc-card {
+                position: relative;
+                top: 0;
+                margin-bottom: 30px;
+            }
+            
+            .page-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .policy-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body lang="ar">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="home.html">
+                <svg class="logo-svg" viewBox="0 0 100 100" fill="none">
+                    <path d="M 91.6 32.8 A 45 45 0 1 0 91.6 67.2" stroke="#4DB6AC" stroke-width="8" fill="none" stroke-linecap="round" />
+                    <path d="M30 50H70" stroke="#4DB6AC" stroke-width="8" stroke-linecap="round" />
+                </svg>
+                <div class="brand-text">
+                    <span class="lang-ar" style="font-weight: 800; color: var(--secondary-color); font-size: 1rem;">شركة رؤية البيئة المستدامة</span>
+                    <span class="lang-en" style="font-weight: 800; color: var(--secondary-color); font-size: 0.8rem;">Company ruyat albeeah almustadamah</span>
+                </div>
+            </a>
+            <div class="d-flex gap-2 align-items-center">
+                <button class="btn btn-sm btn-outline-dark rounded-pill px-3" onclick="toggleLanguage()">
+                    <i class="fas fa-globe me-1"></i> <span class="lang-ar">En</span><span class="lang-en">عربي</span>
+                </button>
+                <a href="home.html" class="btn btn-sm btn-primary">
+                    <i class="fas fa-home me-1"></i>
+                    <span class="lang-ar">الرئيسية</span><span class="lang-en">Home</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="icon-circle">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h1 class="lang-ar">سياسة الخصوصية</h1>
+            <h1 class="lang-en">Privacy Policy</h1>
+            <p class="lang-ar">التزامنا بحماية بياناتك الشخصية وخصوصيتك</p>
+            <p class="lang-en">Our commitment to protecting your personal data and privacy</p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <section class="content-section">
+        <div class="container">
+            <div class="row">
+                <!-- Table of Contents - Sidebar -->
+                <div class="col-lg-3">
+                    <div class="toc-card">
+                        <h5 class="lang-ar"><i class="fas fa-list me-2"></i>المحتويات</h5>
+                        <h5 class="lang-en"><i class="fas fa-list me-2"></i>Contents</h5>
+                        <ul class="toc-list lang-ar">
+                            <li><a href="#intro"><span class="num">1</span> المقدمة</a></li>
+                            <li><a href="#consent"><span class="num">2</span> الموافقة</a></li>
+                            <li><a href="#data-collect"><span class="num">3</span> البيانات المجمعة</a></li>
+                            <li><a href="#cookies"><span class="num">4</span> سياسة الكوكيز</a></li>
+                            <li><a href="#how-collect"><span class="num">5</span> كيفية الجمع</a></li>
+                            <li><a href="#data-use"><span class="num">6</span> استخدام البيانات</a></li>
+                            <li><a href="#retention"><span class="num">7</span> مدة الاحتفاظ</a></li>
+                            <li><a href="#sharing"><span class="num">8</span> مشاركة البيانات</a></li>
+                            <li><a href="#third-party"><span class="num">9</span> روابط الطرف الثالث</a></li>
+                            <li><a href="#storage"><span class="num">10</span> تخزين البيانات</a></li>
+                            <li><a href="#changes"><span class="num">11</span> تغييرات السياسة</a></li>
+                            <li><a href="#rights"><span class="num">12</span> حقوق المستخدم</a></li>
+                            <li><a href="#protection"><span class="num">13</span> حماية البيانات</a></li>
+                            <li><a href="#contact"><span class="num">14</span> تواصل معنا</a></li>
+                        </ul>
+                        <ul class="toc-list lang-en">
+                            <li><a href="#intro"><span class="num">1</span> Introduction</a></li>
+                            <li><a href="#consent"><span class="num">2</span> Consent</a></li>
+                            <li><a href="#data-collect"><span class="num">3</span> Data Collection</a></li>
+                            <li><a href="#cookies"><span class="num">4</span> Cookies Policy</a></li>
+                            <li><a href="#how-collect"><span class="num">5</span> How We Collect</a></li>
+                            <li><a href="#data-use"><span class="num">6</span> Data Usage</a></li>
+                            <li><a href="#retention"><span class="num">7</span> Retention Period</a></li>
+                            <li><a href="#sharing"><span class="num">8</span> Data Sharing</a></li>
+                            <li><a href="#third-party"><span class="num">9</span> Third-Party Links</a></li>
+                            <li><a href="#storage"><span class="num">10</span> Data Storage</a></li>
+                            <li><a href="#changes"><span class="num">11</span> Policy Changes</a></li>
+                            <li><a href="#rights"><span class="num">12</span> User Rights</a></li>
+                            <li><a href="#protection"><span class="num">13</span> Data Protection</a></li>
+                            <li><a href="#contact"><span class="num">14</span> Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="col-lg-9">
+                    <div class="policy-card">
+                        
+                        <!-- Arabic Content -->
+                        <div class="lang-ar">
+                            <!-- Section 1 -->
+                            <div class="policy-section" id="intro">
+                                <h3><span class="section-number">1</span> المقدمة</h3>
+                                <p>توضح هذه السياسة لجميع المستخدمين كيفية استخدام شركة رؤية البيئة المستدامة للبيانات الشخصية.</p>
+                                <p>تتعلق هذه السياسة بالبيانات الشخصية أو المؤسسية التي يقدمها المستخدم، سواء كانت عن نفسه أو عن منشأته (مستخدم المنتجات/الخدمات)، بما في ذلك الاسم والتفاصيل ذات الصلة.</p>
+                                <div class="highlight-box">
+                                    <strong><i class="fas fa-info-circle me-2"></i>ملاحظة هامة:</strong>
+                                    <p class="mb-0">تلتزم شركة رؤية البيئة المستدامة بالحفاظ على سرية بياناتك وفقاً للأنظمة واللوائح المعمول بها في المملكة العربية السعودية. يرجى قراءة سياسة الخصوصية هذه بعناية قبل استخدام منتجاتنا و/أو خدماتنا عبر الموقع الإلكتروني أو تطبيق الهاتف المحمول.</p>
+                                </div>
+                                <p>استخدامك للموقع الإلكتروني أو طلب الخدمات عبر أي من منصاتنا الإلكترونية يشكل قبولاً كاملاً لهذه السياسة، بما في ذلك أي تحديثات مستقبلية عليها.</p>
+                            </div>
+
+                            <!-- Section 2 -->
+                            <div class="policy-section" id="consent">
+                                <h3><span class="section-number">2</span> الموافقة</h3>
+                                <p>عند قبولك لسياسة الخصوصية وتقديمك لأي بيانات شخصية، فإنك توافق صراحةً على قيام شركة رؤية البيئة المستدامة بجمع واستخدام والإفصاح عن تلك البيانات والاحتفاظ بها وفقاً لهذه السياسة واللوائح المعمول بها.</p>
+                                <div class="highlight-box">
+                                    <strong><i class="fas fa-exclamation-triangle me-2"></i>تنبيه:</strong>
+                                    <p class="mb-0">إذا كنت لا توافق على هذه السياسة، يرجى الامتناع عن استخدام الخدمات وعدم تقديم أي بيانات شخصية لنا.</p>
+                                </div>
+                            </div>
+
+                            <!-- Section 3 -->
+                            <div class="policy-section" id="data-collect">
+                                <h3><span class="section-number">3</span> ما هي البيانات الشخصية التي نجمعها؟</h3>
+                                <p><strong>3.1</strong> تجمع الشركة الكتابات والنصوص والمحتوى والاتصالات والمعلومات الأخرى التي تقدمها عند استخدام منتجاتنا و/أو خدماتنا. يشمل ذلك المعلومات المقدمة أثناء التسجيل وإنشاء الحساب أو عند التواصل معنا عبر القنوات الرسمية. تتضمن هذه البيانات:</p>
+                                <ul>
+                                    <li>الاسم والبريد الإلكتروني وأرقام الاتصال</li>
+                                    <li>اسم النشاط التجاري ومواقع استخدام خدماتنا</li>
+                                    <li>الموقع الرئيسي للمنشأة ومعلومات الدفع</li>
+                                </ul>
+                                
+                                <p><strong>3.2</strong> نجمع أيضاً المعلومات التالية:</p>
+                                <ul>
+                                    <li>تفاصيل السجل التجاري: رقم السجل، الرقم الموحد، الاسم التجاري، تاريخ الإصدار والانتهاء، النشاط التجاري، مكان الإصدار، واسم المالك و/أو المدير</li>
+                                    <li>رقم الهوية الوطنية وتواريخ الإصدار والانتهاء</li>
+                                    <li>معلومات التسجيل في ضريبة القيمة المضافة</li>
+                                    <li>سجلات المحادثات المكتوبة أو الصوتية والاجتماعات</li>
+                                    <li>بيانات الموظفين الذين يستخدمون الخدمات المقدمة من الشركة</li>
+                                </ul>
+
+                                <p><strong>3.3</strong> بالإضافة إلى ذلك، نجمع البيانات الشخصية التالية:</p>
+                                <ul>
+                                    <li><strong>بيانات الاستخدام:</strong> معلومات حول كيفية استخدامك لخدماتنا، مثل الوقت المستغرق والتردد ومدة نشاط التصفح وكيفية استخدامك لميزات الخدمة</li>
+                                    <li><strong>معلومات الجهاز:</strong> طراز الجهاز ونوعه ونظام التشغيل وإصدارات الأجهزة/البرامج وتفاصيل مثل عنوان IP الخاص بك</li>
+                                    <li><strong>بيانات الموقع الجغرافي:</strong> معلومات حول موقعك عند استخدام خدماتنا</li>
+                                    <li><strong>الملاحظات:</strong> الآراء التي تشاركها حول منتجاتنا وخدماتنا</li>
+                                    <li><strong>الصور والفيديوهات والوسائط المتعددة:</strong> البيانات والمعلومات التي تحملها أو تنشئها، بما في ذلك البيانات الوصفية مثل تاريخ الإنشاء والموقع</li>
+                                </ul>
+                            </div>
+
+                            <!-- Section 4 -->
+                            <div class="policy-section" id="cookies">
+                                <h3><span class="section-number">4</span> سياسة ملفات تعريف الارتباط (الكوكيز)</h3>
+                                <p>عند استخدام موقعنا الإلكتروني أو تطبيقنا، يتم استخدام ملفات تعريف الارتباط لجمع بيانات شخصية من جهازك من أجل تحسين جودة الخدمة وتسهيل الاستخدام.</p>
+                                <p>على سبيل المثال، تتيح ملفات تعريف الارتباط الاستخدام المتكرر للخدمات على نفس الجهاز دون الحاجة إلى إعادة التسجيل أو إعادة تعيين التفضيلات. كما نجمع إحصائيات الزيارات تلقائياً لتحسين جودة الخدمة.</p>
+                            </div>
+
+                            <!-- Section 5 -->
+                            <div class="policy-section" id="how-collect">
+                                <h3><span class="section-number">5</span> كيف نجمع البيانات الشخصية</h3>
+                                <p>نجمع البيانات مباشرة منك عند استخدام خدماتنا أو التواصل معنا، وكذلك من خلال ملفات تعريف الارتباط (كما هو موضح في القسم 4). كما يتم جمع البيانات أثناء الاجتماعات معك، سواء في مقرنا أو عبر أدوات المؤتمرات عبر الإنترنت مثل Webex.</p>
+                            </div>
+
+                            <!-- Section 6 -->
+                            <div class="policy-section" id="data-use">
+                                <h3><span class="section-number">6</span> كيف نستخدم بياناتك الشخصية</h3>
+                                <p>تُستخدم بياناتك الشخصية للأغراض التالية:</p>
+                                <ul>
+                                    <li>إرسال معلومات تتعلق بخدماتنا</li>
+                                    <li>استلام وإدارة اتصالاتك أو طلباتك</li>
+                                    <li>متطلبات الفوترة من قبل الجهات المعنية</li>
+                                    <li>التحقق من الهوية لأغراض التعاقد</li>
+                                    <li>الأغراض التسويقية، بما في ذلك التواصل معك عبر القنوات المعتمدة (الهاتف، الرسائل النصية، البريد الإلكتروني، زيارات العملاء، وسائل التواصل الاجتماعي). سيتم منحك خيار إلغاء الاشتراك في الرسائل الترويجية</li>
+                                    <li>تحديد اهتماماتك واحتياجاتك لتحسين جودة الخدمة</li>
+                                    <li>إجراء التحليلات والأبحاث وإعداد التقارير حول استخدام الخدمة</li>
+                                    <li>تحسين تدريب الموظفين لتعزيز كفاءة الخدمة</li>
+                                    <li>الامتثال للمتطلبات القانونية والتعاقدية</li>
+                                    <li>الأنشطة الإعلانية والترويجية، بما في ذلك مشاركة البيانات مع الشركات التابعة أو الأطراف الثالثة التي تعمل نيابة عنا</li>
+                                </ul>
+                            </div>
+
+                            <!-- Section 7 -->
+                            <div class="policy-section" id="retention">
+                                <h3><span class="section-number">7</span> مدة الاحتفاظ بالبيانات</h3>
+                                <p>تعتمد فترات الاحتفاظ على كيفية استخدامنا لبياناتك والامتثال للأنظمة واللوائح المعمول بها. إذا لم تعد البيانات مطلوبة، سنتخذ تدابير معقولة لحذفها من أنظمتنا وأي أنظمة تابعة لأطراف ثالثة تعالجها نيابة عنا.</p>
+                            </div>
+
+                            <!-- Section 8 -->
+                            <div class="policy-section" id="sharing">
+                                <h3><span class="section-number">8</span> مشاركة البيانات</h3>
+                                <p>قد تتم مشاركة البيانات الشخصية مع:</p>
+                                <ul>
+                                    <li>شركات مجموعتنا</li>
+                                    <li>المالكين الجدد في حالة نقل ملكية الشركة</li>
+                                    <li>مقدمي الخدمات والشركاء الخارجيين لتحسين جودة الخدمة ومعالجة المدفوعات وتقديم خدمات إضافية</li>
+                                    <li>الجهات الحكومية والهيئات التنظيمية ذات الصلة امتثالاً للأنظمة</li>
+                                    <li>موظفي الشركة ووكلائها ومستشاريها</li>
+                                    <li>البنوك ومقدمي خدمات الدفع الإلكتروني</li>
+                                </ul>
+                            </div>
+
+                            <!-- Section 9 -->
+                            <div class="policy-section" id="third-party">
+                                <h3><span class="section-number">9</span> روابط الطرف الثالث</h3>
+                                <p>قد يحتوي موقعنا الإلكتروني على روابط لمواقع أو ميزات تابعة لأطراف ثالثة. قد يؤدي استخدام هذه الروابط إلى كشف بياناتك لهذه الأطراف وربما للعامة اعتماداً على خدماتهم.</p>
+                                <div class="highlight-box">
+                                    <strong><i class="fas fa-external-link-alt me-2"></i>تنويه:</strong>
+                                    <p class="mb-0">شركة رؤية البيئة المستدامة غير مسؤولة عن المحتوى أو الخدمات أو ممارسات الخصوصية/الأمان لهذه المواقع. نوصي بمراجعة سياسات الخصوصية الخاصة بهم قبل التعامل معهم.</p>
+                                </div>
+                            </div>
+
+                            <!-- Section 10 -->
+                            <div class="policy-section" id="storage">
+                                <h3><span class="section-number">10</span> تخزين البيانات</h3>
+                                <p>نتخذ تدابير معقولة لحماية بياناتك من سوء الاستخدام أو الفقدان أو الوصول/الإفصاح غير المصرح به. ومع ذلك، يتحمل المستخدمون وحدهم مسؤولية الحفاظ على أمان كلمات المرور ورموز المصادقة الخاصة بهم.</p>
+                                <p>لا يمكننا ضمان أمان البيانات أثناء النقل أو التخزين. يقر المستخدم بمسؤوليته عن حماية بياناته وعدم الإفصاح عنها للآخرين.</p>
+                                <p>نحتفظ بالحق في تخزين البيانات داخل المملكة العربية السعودية وخارجها، وفقاً لما يسمح به القانون.</p>
+                            </div>
+
+                            <!-- Section 11 -->
+                            <div class="policy-section" id="changes">
+                                <h3><span class="section-number">11</span> التغييرات على هذه السياسة</h3>
+                                <p>قد تتم مراجعة وتحديث ممارسات الخصوصية لدينا وفقاً لتقديرنا. ستدخل أي تغييرات حيز التنفيذ فور نشرها على موقعنا الإلكتروني أو تطبيقنا. يجب عليك مراجعة السياسة المحدثة وقبولها في كل مرة لتجنب تعليق الخدمات.</p>
+                            </div>
+
+                            <!-- Section 12 -->
+                            <div class="policy-section" id="rights">
+                                <h3><span class="section-number">12</span> حقوق المستخدم</h3>
+                                <p>يحق للمستخدمين:</p>
+                                <ul>
+                                    <li>الوصول إلى بياناتهم</li>
+                                    <li>طلب التصحيحات</li>
+                                    <li>طلب الحذف</li>
+                                    <li>الاعتراض على معالجة البيانات</li>
+                                    <li>سحب الموافقة</li>
+                                </ul>
+                            </div>
+
+                            <!-- Section 13 -->
+                            <div class="policy-section" id="protection">
+                                <h3><span class="section-number">13</span> حماية البيانات والإخطار بالاختراق</h3>
+                                <p>نلتزم باتخاذ تدابير أمنية مناسبة لحماية بياناتك. في حالة حدوث اختراق أمني، سيتم إخطار الجهات المعنية والمستخدمين خلال 72 ساعة من اكتشافه.</p>
+                            </div>
+
+                            <!-- Section 14 - Contact -->
+                            <div class="policy-section" id="contact">
+                                <h3><span class="section-number">14</span> تواصل معنا</h3>
+                                <p>إذا كانت لديك أي أسئلة أو استفسارات حول التعامل مع بياناتك الشخصية، يرجى التواصل مع مسؤول حماية البيانات على:</p>
+                                <div class="contact-box">
+                                    <h4><i class="fas fa-envelope me-2"></i>البريد الإلكتروني</h4>
+                                    <a href="mailto:care@envca.com">care@envca.com</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- English Content -->
+                        <div class="lang-en">
+                            <!-- Section 1 -->
+                            <div class="policy-section" id="intro">
+                                <h3><span class="section-number">1</span> Introduction</h3>
+                                <p>This policy explains to all users how Ruyat Albeeah Almustadamah Company uses personal data.</p>
+                                <p>This policy concerns personal or institutional data provided by the user, whether about themselves or their establishment (user of the products/services), including the name and related details.</p>
+                                <div class="highlight-box">
+                                    <strong><i class="fas fa-info-circle me-2"></i>Important Note:</strong>
+                                    <p class="mb-0">Ruyat Albeeah Almustadamah Company is committed to maintaining the confidentiality of your data in accordance with the laws and regulations in force in the Kingdom of Saudi Arabia. Please read this Privacy Policy carefully before using our products and/or services through the website or mobile application.</p>
+                                </div>
+                                <p>Your use of the website or requesting services through any of the company's electronic platforms constitutes full acceptance of this policy, including any future updates to it.</p>
+                            </div>
+
+                            <!-- Section 2 -->
+                            <div class="policy-section" id="consent">
+                                <h3><span class="section-number">2</span> Consent</h3>
+                                <p>By accepting the Privacy Policy and providing any personal data, you explicitly consent to Ruyat Albeeah Almustadamah Company collecting, using, disclosing, and retaining such data in accordance with this policy and applicable regulations.</p>
+                                <div class="highlight-box">
+                                    <strong><i class="fas fa-exclamation-triangle me-2"></i>Warning:</strong>
+                                    <p class="mb-0">If you do not agree, please refrain from using the services and from providing us with any personal data.</p>
+                                </div>
+                            </div>
+
+                            <!-- Section 3 -->
+                            <div class="policy-section" id="data-collect">
+                                <h3><span class="section-number">3</span> What Personal Data Do We Collect?</h3>
+                                <p><strong>3.1</strong> The company collects writings, texts, content, communications, and other information you provide when using our products and/or services. This includes information submitted during registration, account creation, or when communicating with us through official channels. This data includes:</p>
+                                <ul>
+                                    <li>Name, email, and contact numbers</li>
+                                    <li>Business/trade name and locations where our services are used</li>
+                                    <li>The establishment's main site and payment information</li>
+                                </ul>
+                                
+                                <p><strong>3.2</strong> We also collect the following information:</p>
+                                <ul>
+                                    <li>Commercial registration details: registration number, Unified National Number, trade name, issue date, expiry date, business activity, place of issuance, and the name of the owner and/or manager</li>
+                                    <li>National ID number, issue and expiry dates</li>
+                                    <li>VAT registration information</li>
+                                    <li>Records of written or voice conversations and meetings</li>
+                                    <li>Employee data of those using the services provided by the company</li>
+                                </ul>
+
+                                <p><strong>3.3</strong> Additionally, we collect the following personal data:</p>
+                                <ul>
+                                    <li><strong>Usage Data:</strong> Information about how you use our services, such as time spent, frequency, browsing activity duration, and how you use service features</li>
+                                    <li><strong>Device Information:</strong> Device model and type, operating system, versions of devices/software, and details such as your IP address</li>
+                                    <li><strong>Geolocation Data:</strong> Information about your location when using our services</li>
+                                    <li><strong>Feedback:</strong> Opinions shared about our products and services</li>
+                                    <li><strong>Photos, videos, and multimedia:</strong> Data and information you upload or create, including metadata such as creation date and location</li>
+                                </ul>
+                            </div>
+
+                            <!-- Section 4 -->
+                            <div class="policy-section" id="cookies">
+                                <h3><span class="section-number">4</span> Cookies Policy</h3>
+                                <p>When using our website or application, cookies are used to collect personal data from your device in order to improve service quality and make usage easier.</p>
+                                <p>For example, cookies allow repeated use of services on the same device without needing to re-register or reset preferences. We also collect visit counts automatically to enhance service quality.</p>
+                            </div>
+
+                            <!-- Section 5 -->
+                            <div class="policy-section" id="how-collect">
+                                <h3><span class="section-number">5</span> How We Collect Personal Data</h3>
+                                <p>We collect data directly from you when you use our services or communicate with us, as well as through cookies (as explained in Section 4). Data is also collected during meetings with you, whether at our premises or via online conferencing tools such as Webex.</p>
+                            </div>
+
+                            <!-- Section 6 -->
+                            <div class="policy-section" id="data-use">
+                                <h3><span class="section-number">6</span> How We Use Your Personal Data</h3>
+                                <p>Your personal data is used for the following purposes:</p>
+                                <ul>
+                                    <li>Sending you information related to our services</li>
+                                    <li>Receiving and managing your communications or requests</li>
+                                    <li>Billing requirements by relevant authorities</li>
+                                    <li>Identity verification for contracting purposes</li>
+                                    <li>Marketing purposes, including contacting you through approved channels (phone, SMS, email, client visits, social media). You will be given the option to opt-out of promotional messages</li>
+                                    <li>Identifying your interests and needs to improve service quality</li>
+                                    <li>Conducting analysis, research, and reporting on service use</li>
+                                    <li>Improving staff training to enhance service efficiency</li>
+                                    <li>Complying with legal and contractual requirements</li>
+                                    <li>Advertising and promotional activities, including sharing data with affiliates or third parties acting on our behalf</li>
+                                </ul>
+                            </div>
+
+                            <!-- Section 7 -->
+                            <div class="policy-section" id="retention">
+                                <h3><span class="section-number">7</span> Data Retention Period</h3>
+                                <p>Retention periods depend on how we use your data and compliance with applicable laws and regulations. If data is no longer needed, we will take reasonable measures to delete it from our systems and any third-party systems processing it on our behalf.</p>
+                            </div>
+
+                            <!-- Section 8 -->
+                            <div class="policy-section" id="sharing">
+                                <h3><span class="section-number">8</span> Data Sharing</h3>
+                                <p>Personal data may be shared with:</p>
+                                <ul>
+                                    <li>Our group companies</li>
+                                    <li>New owners in case of transfer of company ownership</li>
+                                    <li>Service providers and external partners to improve service quality, process payments, and provide additional services</li>
+                                    <li>Government authorities and related regulatory bodies in compliance with laws</li>
+                                    <li>Company employees, agents, and consultants</li>
+                                    <li>Banks and electronic payment service providers</li>
+                                </ul>
+                            </div>
+
+                            <!-- Section 9 -->
+                            <div class="policy-section" id="third-party">
+                                <h3><span class="section-number">9</span> Third-Party Links</h3>
+                                <p>Our website may contain links to third-party websites or features. Using these may expose your data to such parties and potentially to the public depending on their services.</p>
+                                <div class="highlight-box">
+                                    <strong><i class="fas fa-external-link-alt me-2"></i>Disclaimer:</strong>
+                                    <p class="mb-0">Ruyat Albeeah Almustadamah Company is not responsible for the content, services, or privacy/security practices of such websites. We recommend reviewing their privacy policies before engaging with them.</p>
+                                </div>
+                            </div>
+
+                            <!-- Section 10 -->
+                            <div class="policy-section" id="storage">
+                                <h3><span class="section-number">10</span> Data Storage</h3>
+                                <p>We take reasonable measures to safeguard your data from misuse, loss, or unauthorized access/disclosure. However, users are solely responsible for keeping their passwords and authentication codes secure.</p>
+                                <p>We cannot guarantee data security during transmission or storage. The user acknowledges their responsibility to protect their data and not disclose it to others.</p>
+                                <p>We reserve the right to store data both inside and outside the Kingdom of Saudi Arabia, as permitted by law.</p>
+                            </div>
+
+                            <!-- Section 11 -->
+                            <div class="policy-section" id="changes">
+                                <h3><span class="section-number">11</span> Changes to This Policy</h3>
+                                <p>Our privacy practices may be reviewed and updated at our discretion. Any changes will take effect immediately upon being posted on our website or application. You must review and accept the updated policy each time to avoid suspension of services.</p>
+                            </div>
+
+                            <!-- Section 12 -->
+                            <div class="policy-section" id="rights">
+                                <h3><span class="section-number">12</span> User Rights</h3>
+                                <p>Users have the right to:</p>
+                                <ul>
+                                    <li>Access their data</li>
+                                    <li>Request corrections</li>
+                                    <li>Request deletion</li>
+                                    <li>Object to data processing</li>
+                                    <li>Withdraw consent</li>
+                                </ul>
+                            </div>
+
+                            <!-- Section 13 -->
+                            <div class="policy-section" id="protection">
+                                <h3><span class="section-number">13</span> Data Protection and Breach Notification</h3>
+                                <p>We commit to taking appropriate security measures to protect your data. In case of a security breach, the relevant authorities and users will be notified within 72 hours of detection.</p>
+                            </div>
+
+                            <!-- Section 14 - Contact -->
+                            <div class="policy-section" id="contact">
+                                <h3><span class="section-number">14</span> Contact Us</h3>
+                                <p>If you have any questions or inquiries about handling your personal data, please contact the Data Protection Officer at:</p>
+                                <div class="contact-box">
+                                    <h4><i class="fas fa-envelope me-2"></i>Email</h4>
+                                    <a href="mailto:care@envca.com">care@envca.com</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-2">© 2024 Company ruyat albeeah almustadamah. All Rights Reserved.</p>
+            <p class="small mb-0">
+                <a href="home.html" class="lang-ar">العودة للرئيسية</a>
+                <a href="home.html" class="lang-en">Back to Home</a>
+                 | 
+                <a href="terms-of-use.html" class="lang-ar">شروط الاستخدام</a>
+                <a href="terms-of-use.html" class="lang-en">Terms of Use</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Back to Home Button -->
+    <a href="home.html" class="back-btn" title="Back to Home">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function toggleLanguage() {
+            const body = document.body;
+            const html = document.documentElement;
+            
+            if (body.getAttribute('lang') === 'ar') {
+                body.setAttribute('lang', 'en');
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+            } else {
+                body.setAttribute('lang', 'ar');
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+            }
+        }
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('.toc-list a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

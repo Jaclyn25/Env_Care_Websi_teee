@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة رؤية البيئة المستدامة | Company ruyat albeeah almustadamah</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- =========================================
+         HERE IS THE FAVICON (LOGO IN TAB)
+         وضعت اللوجو هنا ليظهر في المتصفح
+    ========================================== -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 stroke=%22%234DB6AC%22 stroke-width=%228%22 fill=%22white%22/><path d=%22M30 50H70%22 stroke=%22%234DB6AC%22 stroke-width=%228%22 stroke-linecap=%22round%22/></svg>">
+    <link rel="stylesheet" href="css/style_home.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body lang="ar">
+
+    <!-- =========================================
+         VIEW 1: LANDING PAGE (WEBSITE)
+    ========================================== -->
+    <div id="landing-view">
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="#home">
+                    <!-- LOGO SVG (For Website) -->
+                    <svg class="logo-svg" viewBox="0 0 100 100" fill="none">
+                        <path d="M 91.6 32.8 A 45 45 0 1 0 91.6 67.2" stroke="#4DB6AC" stroke-width="8" fill="none" stroke-linecap="round" />
+                        <path d="M30 50H70" stroke="#4DB6AC" stroke-width="8" stroke-linecap="round" />
+                    </svg>
+                    <div class="brand-text">
+                        <span class="lang-ar" style="font-weight: 800; color: var(--secondary-color); font-size: 1rem;">شركة رؤية البيئة المستدامة</span>
+                        <span class="lang-en" style="font-weight: 800; color: var(--secondary-color); font-size: 0.8rem;">Company ruyat albeeah almustadamah</span>
+                    </div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navContent">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item"><a class="nav-link" href="#home"><span class="lang-ar">الرئيسية</span><span
+                                    class="lang-en">Home</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about"><span class="lang-ar">من نحن</span><span
+                                    class="lang-en">About</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="#features"><span
+                                    class="lang-ar">المميزات</span><span class="lang-en">Features</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="#legal"><span class="lang-ar">الشروط
+                                    والخصوصية</span><span class="lang-en">Legal</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact"><span class="lang-ar">تواصل
+                                    معنا</span><span class="lang-en">Contact</span></a></li>
+                    </ul>
+                    <div class="d-flex gap-2 align-items-center">
+                        <button class="btn btn-sm btn-outline-dark rounded-pill px-3" onclick="toggleLanguage()">
+                            <i class="fas fa-globe me-1"></i> <span class="lang-ar">En</span><span
+                                class="lang-en">عربي</span>
+                        </button>
+
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                            data-bs-target="#loginModal">
+                            <span class="lang-ar">تسجيل دخول</span><span class="lang-en">Login</span>
+                        </button>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#registerModal">
+                            <span class="lang-ar">حساب جديد</span><span class="lang-en">Register</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-5 mb-lg-0">
+                        <div class="lang-ar">
+                            <h1 class="display-4 fw-bold mb-3">إدارة ذكية للمرافق…<br><span
+                                    style="color:var(--primary-color)">جودة يمكن قياسها</span></h1>
+                            <p class="lead text-secondary mb-4">منصة رقمية متقدمة لإدارة أعمال الصيانة والنظافة، قم
+                                بإنشاء حسابك الآن لبدء إدارة منشأتك.</p>
+                            <div class="d-flex gap-3">
+                                <button data-bs-toggle="modal" data-bs-target="#registerModal"
+                                    class="btn btn-primary btn-lg">ابدأ تجربتك المجانية</button>
+                            </div>
+                        </div>
+                        <div class="lang-en">
+                            <h1 class="display-4 fw-bold mb-3">Smart Facility Management.<br><span
+                                    style="color:var(--primary-color)">Measurable Quality.</span></h1>
+                            <p class="lead text-secondary mb-4">Advanced digital platform to manage maintenance and
+                                cleaning. Create your account now.</p>
+                            <div class="d-flex gap-3">
+                                <button data-bs-toggle="modal" data-bs-target="#registerModal"
+                                    class="btn btn-primary btn-lg">Start Free Trial</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <!-- Corrected Image: Professional Cleaner -->
+                        <img src="media/new background .jpg" class="hero-img" alt="Professional Cleaning">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="bg-white py-5">
+            <div class="container py-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-5">
+                        <!-- Corrected Image: Modern Office/Environment -->
+                        <img src="media/204318651ee07909f794b6573f20a0bb.jpg"
+                            class="img-fluid rounded-4 shadow" alt="About Us">
+                    </div>
+                    <div class="col-lg-7 ps-lg-5 mt-4 mt-lg-0">
+                        <span class="section-subtitle"><span class="lang-ar">من نحن</span><span class="lang-en">About
+                                Us</span></span>
+                        <h2 class="section-title display-6"><span class="lang-ar">الريادة في حلول البيئة
+                                المستدامة</span><span class="lang-en">Leading Sustainable Solutions</span></h2>
+                        <div class="lang-ar">
+                            <p class="text-muted lead">نحن في شركة رؤية البيئة المستدامة نهدف إلى تحويل إدارة المرافق
+                                التقليدية إلى عملية رقمية ذكية.</p>
+                            <ul class="list-unstyled mt-4">
+                                <li class="mb-2"><i class="fas fa-check-circle text-info me-2"></i> خبرة واسعة في السوق
+                                    السعودي.</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-info me-2"></i> تقنيات سحابية آمنة.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="lang-en">
+                            <p class="text-muted lead">At Company ruyat albeeah almustadamah, we aim to transform traditional facility
+                                management into a smart digital process.</p>
+                            <ul class="list-unstyled mt-4">
+                                <li class="mb-2"><i class="fas fa-check-circle text-info me-2"></i> Extensive experience
+                                    in KSA market.</li>
+                                <li class="mb-2"><i class="fas fa-check-circle text-info me-2"></i> Secure cloud
+                                    technologies.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" style="background-color: #F8FAFC;" class="py-5">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <span class="section-subtitle"><span class="lang-ar">خدماتنا</span><span class="lang-en">Our
+                            Services</span></span>
+                    <h2 class="section-title"><span class="lang-ar">حلول تشغيل متكاملة</span><span
+                            class="lang-en">All-in-One Solutions</span></h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="icon-box"><i class="fas fa-trash-alt"></i></div>
+                            <h4 class="fw-bold"><span class="lang-ar">إزالة المخلفات</span><span class="lang-en">Waste
+                                    Management</span></h4>
+                            <p class="text-muted small"><span class="lang-ar">توثيق القمامة والمخلفات قبل وبعد
+                                    الإزالة.</span><span class="lang-en">Document waste before and after removal.</span>
+                            </p>
+                            <!-- Corrected Image: Recycling/Bin -->
+                            <img src="media/photo-1497366216548-37526070297c.avif"
+                                class="f-img" alt="Waste">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="icon-box"><i class="fas fa-pump-soap"></i></div>
+                            <h4 class="fw-bold"><span class="lang-ar">دورات المياه</span><span class="lang-en">Restroom
+                                    Care</span></h4>
+                            <p class="text-muted small"><span class="lang-ar">جداول تعقيم وتنظيف دورية
+                                    للحمامات.</span><span class="lang-en">Scheduled sanitization for restrooms.</span>
+                            </p>
+                            <!-- Corrected Image: Clean Sink -->
+                            <img src="media/new bathroom background.jpg"
+                                class="f-img" alt="Restroom">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="icon-box"><i class="fas fa-users-cog"></i></div>
+                            <h4 class="fw-bold"><span class="lang-ar">إدارة الفرق</span><span class="lang-en">Team
+                                    Management</span></h4>
+                            <p class="text-muted small"><span class="lang-ar">توزيع المهام ومتابعة العمالة
+                                    ميدانياً.</span><span class="lang-en">Assign tasks and track workers.</span></p>
+                            <!-- Corrected Image: Workers -->
+                            <img src="media/0175531c7550dd89c1f6c08cd875cebf.jpg"
+                                class="f-img" alt="Team">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEGAL SECTION -->
+        <section id="legal" class="bg-white py-5">
+            <div class="container py-5">
+                <div class="text-center mb-5">
+                    <span class="section-subtitle"><span class="lang-ar">مركز المعلومات</span><span class="lang-en">Info
+                            Center</span></span>
+                    <h2 class="section-title"><span class="lang-ar">الشروط والخصوصية</span><span class="lang-en">Legal
+                            Documents</span></h2>
+                    <p class="text-muted"><span class="lang-ar">يرجى قراءة السياسات التالية بعناية</span><span
+                            class="lang-en">Please read the following policies carefully</span></p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Privacy Policy -->
+                    <div class="col-lg-6">
+                        <a href="privacy-policy.html" class="legal-card-link">
+                            <div class="legal-box legal-clickable">
+                                <div class="legal-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h5 class="text-center mb-3">
+                                    <span class="lang-ar">سياسة الخصوصية</span>
+                                    <span class="lang-en">Privacy Policy</span>
+                                </h5>
+                                <div class="lang-ar">
+                                    <p class="text-muted mb-3">توضح هذه السياسة كيفية استخدام شركة رؤية البيئة المستدامة للبيانات الشخصية، وحقوقك المتعلقة بالخصوصية.</p>
+                                    <ul class="legal-highlights">
+                                        <li><i class="fas fa-check-circle"></i> جمع واستخدام البيانات</li>
+                                        <li><i class="fas fa-check-circle"></i> حماية المعلومات الشخصية</li>
+                                        <li><i class="fas fa-check-circle"></i> حقوق المستخدم</li>
+                                        <li><i class="fas fa-check-circle"></i> سياسة الكوكيز</li>
+                                    </ul>
+                                </div>
+                                <div class="lang-en">
+                                    <p class="text-muted mb-3">This policy explains how Ruyat Albeeah Almustadamah Company uses personal data and your privacy rights.</p>
+                                    <ul class="legal-highlights">
+                                        <li><i class="fas fa-check-circle"></i> Data Collection & Usage</li>
+                                        <li><i class="fas fa-check-circle"></i> Personal Information Protection</li>
+                                        <li><i class="fas fa-check-circle"></i> User Rights</li>
+                                        <li><i class="fas fa-check-circle"></i> Cookies Policy</li>
+                                    </ul>
+                                </div>
+                                <div class="legal-cta">
+                                    <span class="lang-ar">اقرأ السياسة الكاملة <i class="fas fa-arrow-left ms-2"></i></span>
+                                    <span class="lang-en">Read Full Policy <i class="fas fa-arrow-right ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Terms of Use -->
+                    <div class="col-lg-6">
+                        <a href="terms-of-use.html" class="legal-card-link">
+                            <div class="legal-box legal-clickable">
+                                <div class="legal-icon">
+                                    <i class="fas fa-file-contract"></i>
+                                </div>
+                                <h5 class="text-center mb-3">
+                                    <span class="lang-ar">شروط الاستخدام</span>
+                                    <span class="lang-en">Terms of Use</span>
+                                </h5>
+                                <div class="lang-ar">
+                                    <p class="text-muted mb-3">تتضمن هذه الشروط اتفاقية قانونية بينك وبين شركة رؤية البيئة المستدامة لاستخدام الخدمات.</p>
+                                    <ul class="legal-highlights">
+                                        <li><i class="fas fa-check-circle"></i> حقوق وواجبات المستخدم</li>
+                                        <li><i class="fas fa-check-circle"></i> النشاطات المسموحة</li>
+                                        <li><i class="fas fa-check-circle"></i> إدارة الحساب</li>
+                                        <li><i class="fas fa-check-circle"></i> المسؤوليات القانونية</li>
+                                    </ul>
+                                </div>
+                                <div class="lang-en">
+                                    <p class="text-muted mb-3">These terms constitute a legal agreement between you and Ruyat Albeeah Almustadamah Company for using Services.</p>
+                                    <ul class="legal-highlights">
+                                        <li><i class="fas fa-check-circle"></i> User Rights & Obligations</li>
+                                        <li><i class="fas fa-check-circle"></i> Permitted Activities</li>
+                                        <li><i class="fas fa-check-circle"></i> Account Management</li>
+                                        <li><i class="fas fa-check-circle"></i> Legal Responsibilities</li>
+                                    </ul>
+                                </div>
+                                <div class="legal-cta">
+                                    <span class="lang-ar">اقرأ الشروط الكاملة <i class="fas fa-arrow-left ms-2"></i></span>
+                                    <span class="lang-en">Read Full Terms <i class="fas fa-arrow-right ms-2"></i></span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section id="contact" style="background-color: #E0F2F1;" class="py-5">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="text-center mb-5">
+                            <h2 class="section-title"><span class="lang-ar">تواصل معنا</span><span class="lang-en">Get
+                                    in Touch</span></h2>
+                        </div>
+                        <div class="contact-form text-center">
+                            <p><i class="fas fa-envelope me-2"></i> care@envca.com</p>
+                            <p><i class="fas fa-phone me-2"></i> +966 50 000 0000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white py-5">
+            <div class="container text-center">
+                <p class="small text-white-50 mb-0">© 2024 Company ruyat albeeah almustadamah. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- =========================================
+         VIEW 2: AUTH MODALS (POP UPS)
+    ========================================== -->
+
+    <!-- LOGIN MODAL -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><span class="lang-ar">تسجيل الدخول</span><span class="lang-en">Login</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold"><span class="lang-ar">البريد الإلكتروني</span><span
+                                    class="lang-en">Email Address</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fas fa-envelope"></i></span>
+                                <input type="email" id="loginEmail" class="form-control" placeholder="name@example.com"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold"><span class="lang-ar">كلمة المرور</span><span
+                                    class="lang-en">Password</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fas fa-lock"></i></span>
+                                <input type="password" id="loginPass" class="form-control" placeholder="******"
+                                    required>
+                            </div>
+                        </div>
+                        <div id="loginError" class="alert alert-danger p-2 small text-center d-none">
+                            <span class="lang-ar">البيانات غير صحيحة أو الحساب غير موجود</span><span
+                                class="lang-en">Invalid credentials or account not found</span>
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary"><span class="lang-ar">دخول</span><span
+                                    class="lang-en">Sign In</span></button>
+                        </div>
+                        <div class="text-center small">
+                            <span class="text-muted"><span class="lang-ar">ليس لديك حساب؟</span><span
+                                    class="lang-en">Don't have an account?</span></span>
+                            <span class="auth-link" data-bs-dismiss="modal" data-bs-toggle="modal"
+                                data-bs-target="#registerModal">
+                                <span class="lang-ar">سجل الآن</span><span class="lang-en">Register Now</span>
+                            </span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><span class="lang-ar">إنشاء حساب جديد</span><span class="lang-en">Create
+                            Account</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold"><span class="lang-ar">الاسم الكامل</span><span
+                                    class="lang-en">Full Name</span></label>
+                            <input type="text" id="regName" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold"><span class="lang-ar">البريد الإلكتروني</span><span
+                                    class="lang-en">Email Address</span></label>
+                            <input type="email" id="regEmail" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold"><span class="lang-ar">كلمة المرور</span><span
+                                    class="lang-en">Password</span></label>
+                            <input type="password" id="regPass" class="form-control" required>
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary"><span class="lang-ar">تسجيل حساب</span><span
+                                    class="lang-en">Sign Up</span></button>
+                        </div>
+                        <div class="text-center small">
+                            <span class="text-muted"><span class="lang-ar">لديك حساب بالفعل؟</span><span
+                                    class="lang-en">Already have an account?</span></span>
+                            <span class="auth-link" data-bs-dismiss="modal" data-bs-toggle="modal"
+                                data-bs-target="#loginModal">
+                                <span class="lang-ar">تسجيل دخول</span><span class="lang-en">Login Here</span>
+                            </span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================================
+         VIEW 3: SMART DASHBOARD (UPDATED)
+    ========================================== -->
+    <div id="dashboard-view">
+        <!-- Sidebar -->
+        <div class="sidebar shadow-lg">
+            <div class="d-flex align-items-center gap-2 mb-5 px-2">
+                <svg class="logo-svg" style="width:35px; height:35px;" viewBox="0 0 100 100" fill="none">
+                    <path d="M 91.6 32.8 A 45 45 0 1 0 91.6 67.2" stroke="#4DB6AC" stroke-width="8" fill="none" stroke-linecap="round" />
+                    <path d="M30 50H70" stroke="#4DB6AC" stroke-width="8" stroke-linecap="round" />
+                </svg>
+                <div class="d-flex flex-column">
+                    <span class="lang-ar fw-bold" style="font-size: 0.9rem;">شركة رؤية البيئة المستدامة</span>
+                    <span class="lang-en fw-bold" style="font-size: 0.7rem;">Company ruyat albeeah almustadamah</span>
+                </div>
+            </div>
+
+            <div class="dash-nav-item active" onclick="switchDash('dash-home', this)"><i class="fas fa-chart-pie"></i>
+                <span class="lang-ar">نظرة عامة</span><span class="lang-en">Overview</span></div>
+            <div class="dash-nav-item" onclick="switchDash('dash-tasks', this)"><i class="fas fa-tasks"></i> <span
+                    class="lang-ar">إدارة المهام</span><span class="lang-en">Tasks Manager</span></div>
+            <div class="dash-nav-item" onclick="switchDash('dash-schedule', this)"><i class="fas fa-calendar-alt"></i>
+                <span class="lang-ar">الجدول اليومي</span><span class="lang-en">Schedule</span></div>
+
+            <div class="dash-nav-item text-danger mt-5" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> <span class="lang-ar">تسجيل خروج</span><span
+                    class="lang-en">Logout</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold m-0"><span class="lang-ar">لوحة التحكم الذكية</span><span class="lang-en">Smart
+                            Dashboard</span></h4>
+                    <p class="text-muted small mb-0"><span class="lang-ar">تقرير الأداء الميداني</span><span
+                            class="lang-en">Field Performance Report</span></p>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-primary btn-sm shadow-sm" data-bs-toggle="modal"
+                        data-bs-target="#addTaskModal">
+                        <i class="fas fa-plus"></i> <span class="lang-ar">مهمة جديدة</span><span class="lang-en">New
+                            Task</span>
+                    </button>
+                    <div class="bg-white p-2 rounded-circle shadow-sm position-relative">
+                        <i class="far fa-bell text-secondary"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                            style="font-size:0.5rem;">3</span>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=4DB6AC&color=fff"
+                        class="rounded-circle user-avatar-display" width="40">
+                </div>
+            </header>
+
+            <!-- SECTION 1: HOME & ANALYSIS -->
+            <div id="dash-home" class="dash-section">
+                <!-- KPI Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <div
+                            class="stat-box h-100 border-0 shadow-sm d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted small mb-1"><span class="lang-ar">إجمالي المهام</span><span
+                                        class="lang-en">Total Tasks</span></p>
+                                <h3 class="fw-bold m-0" id="totalTasksCount">24</h3>
+                            </div>
+                            <div class="bg-light text-primary p-3 rounded-circle"><i
+                                    class="fas fa-clipboard-list fa-lg"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div
+                            class="stat-box h-100 border-0 shadow-sm d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted small mb-1"><span class="lang-ar">قيد التنفيذ</span><span
+                                        class="lang-en">In Progress</span></p>
+                                <h3 class="fw-bold m-0 text-warning">8</h3>
+                            </div>
+                            <div class="bg-light text-warning p-3 rounded-circle"><i class="fas fa-spinner fa-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div
+                            class="stat-box h-100 border-0 shadow-sm d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted small mb-1"><span class="lang-ar">مكتملة</span><span
+                                        class="lang-en">Completed</span></p>
+                                <h3 class="fw-bold m-0 text-success">15</h3>
+                            </div>
+                            <div class="bg-light text-success p-3 rounded-circle"><i
+                                    class="fas fa-check-double fa-lg"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div
+                            class="stat-box h-100 border-0 shadow-sm d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted small mb-1"><span class="lang-ar">مشاكل/تنبيهات</span><span
+                                        class="lang-en">Issues</span></p>
+                                <h3 class="fw-bold m-0 text-danger">1</h3>
+                            </div>
+                            <div class="bg-light text-danger p-3 rounded-circle"><i
+                                    class="fas fa-exclamation-triangle fa-lg"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Charts Section -->
+                <div class="row g-4">
+                    <!-- Performance Chart -->
+                    <div class="col-md-8">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <h6 class="fw-bold mb-4"><span class="lang-ar">تحليل أداء المناطق</span><span
+                                        class="lang-en">Zone Performance</span></h6>
+
+                                <!-- Bar 1 -->
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span>Restrooms (دورات المياه)</span>
+                                        <span class="fw-bold text-success">90%</span>
+                                    </div>
+                                    <div class="progress" style="height: 10px;">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 90%">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bar 2 -->
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span>Entrance (المداخل)</span>
+                                        <span class="fw-bold text-info">75%</span>
+                                    </div>
+                                    <div class="progress" style="height: 10px;">
+                                        <div class="progress-bar bg-info" role="progressbar" style="width: 75%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Bar 3 -->
+                                <div class="mb-0">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span>Waste Area (منطقة المخلفات)</span>
+                                        <span class="fw-bold text-warning">40%</span>
+                                    </div>
+                                    <div class="progress" style="height: 10px;">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 40%">
+                                        </div>
+                                    </div>
+                                    <small class="text-danger mt-1 d-block"><i class="fas fa-info-circle"></i> Needs
+                                        attention</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Status -->
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <h6 class="fw-bold mb-4"><span class="lang-ar">حالة الفرق</span><span
+                                        class="lang-en">Teams Status</span></h6>
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="https://ui-avatars.com/api/?name=Team+A&background=random"
+                                        class="rounded-circle me-3" width="40">
+                                    <div class="flex-grow-1">
+                                        <h6 class="m-0 small fw-bold">Team Alpha</h6>
+                                        <small class="text-muted">Building A - Floor 2</small>
+                                    </div>
+                                    <span class="badge bg-success rounded-pill">Active</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="https://ui-avatars.com/api/?name=Team+B&background=random"
+                                        class="rounded-circle me-3" width="40">
+                                    <div class="flex-grow-1">
+                                        <h6 class="m-0 small fw-bold">Team Beta</h6>
+                                        <small class="text-muted">Rest Area</small>
+                                    </div>
+                                    <span class="badge bg-warning text-dark rounded-pill">Break</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://ui-avatars.com/api/?name=Team+C&background=random"
+                                        class="rounded-circle me-3" width="40">
+                                    <div class="flex-grow-1">
+                                        <h6 class="m-0 small fw-bold">Team Gamma</h6>
+                                        <small class="text-muted">Parking Lot</small>
+                                    </div>
+                                    <span class="badge bg-danger rounded-pill">Offline</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: TASKS MANAGER (The Add Feature) -->
+            <div id="dash-tasks" class="dash-section" style="display:none;">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h6 class="fw-bold m-0"><span class="lang-ar">جميع المهام</span><span class="lang-en">All
+                                Tasks</span></h6>
+                        <div class="input-group w-25">
+                            <input type="text" class="form-control form-control-sm" placeholder="Search...">
+                            <button class="btn btn-outline-secondary btn-sm"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0" id="tasksTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#ID</th>
+                                        <th>Task Name</th>
+                                        <th>Location</th>
+                                        <th>Assigned Team</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Static Example Row -->
+                                    <tr>
+                                        <td>#1054</td>
+                                        <td class="fw-bold">Deep Clean Restroom</td>
+                                        <td>Floor 1 - Zone B</td>
+                                        <td><span class="badge bg-light text-dark border">Team Alpha</span></td>
+                                        <td><span class="badge bg-danger">High</span></td>
+                                        <td><span class="badge bg-warning text-dark">In Progress</span></td>
+                                        <td><button class="btn btn-sm btn-link text-danger"><i
+                                                    class="fas fa-trash"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: SCHEDULE -->
+            <div id="dash-schedule" class="dash-section" style="display:none;">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-4"><span class="lang-ar">الجدول الزمني (اليوم)</span><span
+                                class="lang-en">Today's Schedule</span></h6>
+                        <div class="d-flex border-bottom py-3">
+                            <div class="me-4 text-center" style="min-width: 60px;">
+                                <span class="fw-bold d-block text-primary">08:00</span>
+                                <small class="text-muted">AM</small>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold m-0">Morning Routine Check</h6>
+                                <p class="text-muted small m-0">Main Entrance & Reception</p>
+                            </div>
+                        </div>
+                        <div class="d-flex border-bottom py-3">
+                            <div class="me-4 text-center" style="min-width: 60px;">
+                                <span class="fw-bold d-block text-primary">10:30</span>
+                                <small class="text-muted">AM</small>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold m-0">Waste Collection</h6>
+                                <p class="text-muted small m-0">All Zones (A, B, C)</p>
+                            </div>
+                        </div>
+                        <div class="d-flex py-3">
+                            <div class="me-4 text-center" style="min-width: 60px;">
+                                <span class="fw-bold d-block text-primary">01:00</span>
+                                <small class="text-muted">PM</small>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold m-0">Lunch Break Sanitization</h6>
+                                <p class="text-muted small m-0">Cafeteria Area</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL: ADD NEW TASK (هذا هو الجزء الخاص بالإضافة) -->
+    <div class="modal fade" id="addTaskModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><span class="lang-ar">إضافة مهمة جديدة</span><span
+                            class="lang-en">Add New Task</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addTaskForm" onsubmit="addNewTask(event)">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Task Name</label>
+                            <input type="text" id="tName" class="form-control" placeholder="e.g. Clean Windows"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Location</label>
+                            <input type="text" id="tLoc" class="form-control" placeholder="e.g. Office 204" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small fw-bold">Team</label>
+                                <select id="tTeam" class="form-select">
+                                    <option>Team Alpha</option>
+                                    <option>Team Beta</option>
+                                    <option>Team Gamma</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small fw-bold">Priority</label>
+                                <select id="tPrio" class="form-select">
+                                    <option value="Low">Low</option>
+                                    <option value="Normal">Normal</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Save Task</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/home.js"></script>
+</body>
+
+</html>

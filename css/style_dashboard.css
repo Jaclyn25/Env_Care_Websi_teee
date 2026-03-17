@@ -1,0 +1,690 @@
+ :root {
+            --primary: #4DB6AC;
+            --primary-dark: #00897B;
+            --bg-body: #F8FAFC;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --success: #10B981;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- SIDEBAR --- */
+        /* Default RTL (Arabic) - Menu on Right */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            right: 0;
+            background: #fff;
+            border-left: 1px solid #E2E8F0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* LTR (English) - Menu on Left */
+        html[lang="en"] .sidebar {
+            right: auto;
+            left: 0;
+            border-left: none;
+            border-right: 1px solid #E2E8F0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #E0F2F1;
+            color: var(--primary-dark);
+        }
+
+        .nav-item.active {
+            border-right: 3px solid var(--primary);
+        }
+
+        /* LTR (English) - Active border on left */
+        html[lang="en"] .nav-item.active {
+            border-right: none;
+            border-left: 3px solid var(--primary);
+        }
+
+        /* --- MAIN CONTENT --- */
+        /* RTL (Arabic) - Content on left side */
+        .main-content {
+            margin-right: 260px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        /* LTR (English) - Content on right side */
+        html[lang="en"] .main-content {
+            margin-right: 0;
+            margin-left: 260px;
+        }
+
+        /* --- HEADER --- */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        /* --- CARDS & STATS --- */
+        .kpi-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .kpi-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .kpi-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* --- STATUS BADGES --- */
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-critical {
+            background: #FEF2F2;
+            color: var(--danger);
+            border: 1px solid #FECACA;
+        }
+
+        .status-warning {
+            background: #FFFBEB;
+            color: var(--warning);
+            border: 1px solid #FDE68A;
+        }
+
+        .status-normal {
+            background: #ECFDF5;
+            color: var(--success);
+            border: 1px solid #A7F3D0;
+        }
+
+        /* Pulse Animation for Critical */
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* --- TABLES --- */
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .custom-table thead th {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: none;
+            padding-bottom: 10px;
+        }
+
+        .custom-table tbody tr {
+            background: white;
+            box-shadow: var(--card-shadow);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .custom-table tbody tr:hover {
+            transform: scale(1.005);
+        }
+
+        .custom-table td {
+            padding: 15px;
+            border-top: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
+            vertical-align: middle;
+        }
+
+        .custom-table td:first-child {
+            border-right: 1px solid #E2E8F0;
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        .custom-table td:last-child {
+            border-left: 1px solid #E2E8F0;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+        }
+
+        /* LTR (English) - Swap first and last cell borders */
+        html[lang="en"] .custom-table td:first-child {
+            border-right: none;
+            border-left: 1px solid #E2E8F0;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+        }
+
+        html[lang="en"] .custom-table td:last-child {
+            border-left: none;
+            border-right: 1px solid #E2E8F0;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        /* --- ALERTS WIDGET --- */
+        .alert-widget-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: start;
+            gap: 15px;
+        }
+
+        .alert-widget-item:last-child {
+            border-bottom: none;
+        }
+
+        .alert-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* --- EMPTY STATE --- */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .empty-img {
+            width: 120px;
+            opacity: 0.5;
+            margin-bottom: 20px;
+        }
+
+        /* --- SITE DETAILS TABS --- */
+        .nav-tabs .nav-link {
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 10px 20px;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            background: transparent;
+        }
+
+        /* Helper Classes */
+        .text-xs {
+            font-size: 0.75rem;
+        }
+
+        .cursor-pointer {
+            cursor: pointer;
+        }
+
+        /* =============================================
+           NEW STYLES FOR COMPLETE SYSTEM
+        ============================================= */
+
+        /* Navigation Section Titles */
+        .nav-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #94A3B8;
+            letter-spacing: 1px;
+            margin: 20px 15px 10px;
+            font-weight: 700;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Toast Notifications */
+        /* RTL (Arabic) - Toast on left */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+
+        /* LTR (English) - Toast on right */
+        html[lang="en"] .toast-container {
+            left: auto;
+            right: 20px;
+        }
+
+        .custom-toast {
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* RTL (Arabic) - Border on right */
+        .toast-success { border-right: 4px solid var(--success); }
+        .toast-error { border-right: 4px solid var(--danger); }
+        .toast-warning { border-right: 4px solid var(--warning); }
+
+        /* LTR (English) - Border on left */
+        html[lang="en"] .toast-success { border-right: none; border-left: 4px solid var(--success); }
+        html[lang="en"] .toast-error { border-right: none; border-left: 4px solid var(--danger); }
+        html[lang="en"] .toast-warning { border-right: none; border-left: 4px solid var(--warning); }
+
+        /* Form Styles */
+        .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            padding: 10px 15px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(77, 182, 172, 0.1);
+        }
+
+        /* Checklist Items */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #F8FAFC;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .checklist-item input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+        }
+
+        /* Task Status Colors */
+        .status-pending { background: #FEF3C7; color: #D97706; border: 1px solid #FCD34D; }
+        .status-done { background: #D1FAE5; color: #059669; border: 1px solid #6EE7B7; }
+        .status-canceled { background: #FEE2E2; color: #DC2626; border: 1px solid #FCA5A5; }
+
+        /* Active Toggle Switch */
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Data Table Enhancements */
+        .data-table {
+            width: 100%;
+        }
+
+        .data-table thead th {
+            background: #F8FAFC;
+            padding: 12px 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .data-table tbody td {
+            padding: 15px;
+            border-bottom: 1px solid #E2E8F0;
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr:hover {
+            background: #F8FAFC;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-edit { background: #E0F2FE; color: #0284C7; }
+        .btn-edit:hover { background: #0284C7; color: white; }
+        .btn-delete { background: #FEE2E2; color: #DC2626; }
+        .btn-delete:hover { background: #DC2626; color: white; }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h5 {
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* QR Code Placeholder */
+        .qr-code {
+            width: 50px;
+            height: 50px;
+            background: #F1F5F9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        /* Role Badge */
+        .role-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .role-manager { background: #DBEAFE; color: #1D4ED8; }
+        .role-worker { background: #E0E7FF; color: #4338CA; }
+        .role-supervisor { background: #FEF3C7; color: #D97706; }
+
+        /* Sidebar Scrollable */
+        .sidebar {
+            overflow-y: auto;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+
+        /* Modal Enhancements */
+        .modal-header {
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Card Enhancements for Schedule Form */
+        .card {
+            border-radius: 10px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .card-header {
+            border-bottom: 1px solid #E2E8F0;
+            border-radius: 10px 10px 0 0 !important;
+        }
+
+        /* =============================================
+           RTL DROPDOWN FIX FOR ARABIC LAYOUT
+        ============================================= */
+        
+        /* Fix dropdown arrow position for RTL (Arabic) */
+        .form-select {
+            background-position: left 0.75rem center !important;
+            padding-left: 2.5rem !important;
+            padding-right: 1rem !important;
+        }
+
+        /* LTR (English) - Arrow on right */
+        html[lang="en"] .form-select {
+            background-position: right 0.75rem center !important;
+            padding-left: 1rem !important;
+            padding-right: 2.5rem !important;
+        }
+
+        /* Ensure text doesn't overlap with arrow - RTL */
+        select.form-select {
+            text-align: right;
+            direction: rtl;
+        }
+
+        /* LTR (English) - Left alignment */
+        html[lang="en"] select.form-select {
+            text-align: left;
+            direction: ltr;
+        }
+
+        /* Form control RTL adjustments */
+        .form-control {
+            text-align: right;
+        }
+
+        /* LTR (English) - Left alignment */
+        html[lang="en"] .form-control {
+            text-align: left;
+        }
+
+        /* Modal form RTL fixes */
+        .modal .form-label {
+            text-align: right;
+            display: block;
+        }
+
+        /* LTR (English) - Left alignment */
+        html[lang="en"] .modal .form-label {
+            text-align: left;
+        }
+
+        /* Input group RTL fixes */
+        .input-group {
+            flex-direction: row-reverse;
+        }
+
+        html[lang="en"] .input-group {
+            flex-direction: row;
+        }
+
+        .input-group > .form-control {
+            border-radius: 0 8px 8px 0 !important;
+        }
+
+        html[lang="en"] .input-group > .form-control {
+            border-radius: 8px 0 0 8px !important;
+        }
+
+        .input-group > .input-group-text {
+            border-radius: 8px 0 0 8px !important;
+        }
+
+        html[lang="en"] .input-group > .input-group-text {
+            border-radius: 0 8px 8px 0 !important;
+        }
+
+        /* Table RTL alignment */
+        .data-table th,
+        .data-table td {
+            text-align: right;
+        }
+
+        /* LTR (English) - Left alignment */
+        html[lang="en"] .data-table th,
+        html[lang="en"] .data-table td {
+            text-align: left;
+        }
+
+        /* Action buttons alignment */
+        .data-table td:last-child {
+            text-align: left;
+        }
+
+        /* Button group spacing for RTL */
+        .btn-action + .btn-action {
+            margin-right: 5px;
+            margin-left: 0;
+        }
+
+        /* Filter dropdown RTL */
+        #filterTaskStatus {
+            min-width: 150px;
+        }
+
+        /* Modal footer RTL */
+        .modal-footer {
+            justify-content: flex-start;
+        }
+
+        /* Form check RTL */
+        .form-check {
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-check-input {
+            margin: 0 !important;
+            cursor: pointer;
+            flex-shrink: 0;
+            float: none !important;
+        }
+
+        /* Form switch RTL fix */
+        .form-switch .form-check-input {
+            width: 2.5em;
+            height: 1.25em;
+        }
+
+        .form-check-label {
+            cursor: pointer;
+            margin: 0;
+        }
+
+        /* Checklist items RTL */
+        .checklist-item {
+            flex-direction: row-reverse;
+        }
+
+        .checklist-item input {
+            text-align: right;
+        }
