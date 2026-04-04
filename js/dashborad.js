@@ -156,6 +156,24 @@ function toggleDashboardLanguage() {
 function initLanguage() {
     const lang = getCurrentLang();
     applyLanguage(lang);
+    initializeDateFilters();
+}
+
+function initializeDateFilters() {
+    const today = new Date().toISOString().split('T')[0];
+    const taskFromInput = document.getElementById('filterTaskFrom');
+    const taskToInput = document.getElementById('filterTaskTo');
+    const scheduleDateInput = document.getElementById('filterScheduleDate');
+
+    if (taskFromInput && !taskFromInput.value) {
+        taskFromInput.value = today;
+    }
+    if (taskToInput && !taskToInput.value) {
+        taskToInput.value = today;
+    }
+    if (scheduleDateInput && !scheduleDateInput.value) {
+        scheduleDateInput.value = today;
+    }
 }
 
 function refreshViewContent(viewId) {
@@ -443,12 +461,16 @@ function saveFloor(e) {
     const branchId = document.getElementById('floorBranch').value;
     const branch = branches.find(b => b.id === branchId);
     
+    const floorNameAr = document.getElementById('floorNameAr').value;
+    const floorNameEn = document.getElementById('floorNameEn').value;
     const floor = {
         id: id,
         city: document.getElementById('floorCity').value,
         branchId: branchId,
         branchName: branch ? branch.nameAr : '',
-        name: document.getElementById('floorName').value
+        name: floorNameAr,
+        nameAr: floorNameAr,
+        nameEn: floorNameEn
     };
     
     const existingIndex = floors.findIndex(f => f.id === id);
@@ -480,12 +502,15 @@ function renderFloors() {
     emptyState.style.display = 'none';
     tbody.innerHTML = floors.map((floor, index) => {
         const roomCount = rooms.filter(r => r.floorId === floor.id).length;
+        const floorName = getCurrentLang() === 'en'
+            ? (floor.nameEn || floor.name || floor.nameAr)
+            : (floor.nameAr || floor.name || floor.nameEn);
         return `
             <tr>
                 <td>${index + 1}</td>
                 <td><span class="badge bg-light text-dark">${floor.city}</span></td>
                 <td>${floor.branchName}</td>
-                <td class="fw-bold">${floor.name}</td>
+                <td class="fw-bold">${floorName}</td>
                 <td><span class="badge bg-info">${roomCount} ${t('rooms')}</span></td>
                 <td>
                     <button class="btn-action btn-edit me-1" onclick="editFloor('${floor.id}')">
@@ -512,7 +537,8 @@ function editFloor(id) {
     
     setTimeout(() => {
         document.getElementById('floorBranch').value = floor.branchId;
-        document.getElementById('floorName').value = floor.name;
+        document.getElementById('floorNameAr').value = floor.nameAr || floor.name || '';
+        document.getElementById('floorNameEn').value = floor.nameEn || '';
     }, 100);
     
     new bootstrap.Modal(document.getElementById('floorModal')).show();
@@ -923,6 +949,11 @@ function deleteTemplate(id) {
 function resetScheduleForm() {
     document.getElementById('scheduleForm').reset();
     document.getElementById('scheduleId').value = '';
+    const today = new Date().toISOString().split('T')[0];
+    const scheduleDateInput = document.getElementById('scheduleDate');
+    if (scheduleDateInput) {
+        scheduleDateInput.value = today;
+    }
     populateScheduleDropdowns();
 }
 
@@ -995,6 +1026,7 @@ function saveSchedule(e) {
     
     const schedule = {
         id: id,
+        date: document.getElementById('scheduleDate').value || new Date().toISOString().split('T')[0],
         roomId: roomId,
         location: room ? `${room.city} - ${room.branchName} - ${room.floorName} - ${room.name}` : '',
         templateId: templateId,
@@ -1049,9 +1081,13 @@ function renderSchedules() {
     }
     
     emptyState.style.display = 'none';
-    tbody.innerHTML = schedules.map((sch, index) => `
-        <tr>
+    const selectedDate = document.getElementById('filterScheduleDate') ? document.getElementById('filterScheduleDate').value : '';
+    tbody.innerHTML = schedules.filter(sch => {
+        return !selectedDate || sch.date === selectedDate;
+    }).map((sch, index) => `
+        <tr data-date="${sch.date}">
             <td>${index + 1}</td>
+            <td>${sch.date}</td>
             <td><small>${sch.location}</small></td>
             <td class="fw-bold">${sch.taskName}</td>
             <td>${sch.employeeName}</td>
@@ -1065,6 +1101,20 @@ function renderSchedules() {
             </td>
         </tr>
     `).join('');
+}
+
+function changeScheduleDate(days) {
+    const dateInput = document.getElementById('filterScheduleDate');
+    if (!dateInput) return;
+    const currentValue = dateInput.value || new Date().toISOString().split('T')[0];
+    const currentDate = new Date(currentValue);
+    currentDate.setDate(currentDate.getDate() + days);
+    dateInput.value = currentDate.toISOString().split('T')[0];
+    filterSchedules();
+}
+
+function filterSchedules() {
+    renderSchedules();
 }
 
 function deleteSchedule(id) {
@@ -1099,12 +1149,12 @@ function renderTasks() {
         const statusText = t(task.status);
         
         return `
-            <tr data-status="${task.status}">
+            <tr data-status="${task.status}" data-date="${task.date}">
                 <td>${index + 1}</td>
                 <td><small>${task.location}</small></td>
                 <td class="fw-bold">${task.employeeName}</td>
                 <td>${task.taskName}</td>
-                <td>${task.time}</td>
+                <td>${task.date} ${task.time}</td>
                 <td><span class="status-badge ${statusClass}">${statusText}</span></td>
                 <td>
                     <select class="form-select form-select-sm" style="width: auto;" onchange="updateTaskStatus('${task.id}', this.value)">
@@ -1116,6 +1166,21 @@ function renderTasks() {
             </tr>
         `;
     }).join('');
+}
+
+function shiftTaskRange(days) {
+    const fromInput = document.getElementById('filterTaskFrom');
+    const toInput = document.getElementById('filterTaskTo');
+    const today = new Date();
+    const fromDate = fromInput && fromInput.value ? new Date(fromInput.value) : new Date(today);
+    const toDate = toInput && toInput.value ? new Date(toInput.value) : new Date(today);
+
+    fromDate.setDate(fromDate.getDate() + days);
+    toDate.setDate(toDate.getDate() + days);
+
+    if (fromInput) fromInput.value = fromDate.toISOString().split('T')[0];
+    if (toInput) toInput.value = toDate.toISOString().split('T')[0];
+    filterTasks();
 }
 
 function updateTaskStatus(id, status) {
@@ -1135,14 +1200,23 @@ function updateTaskStatus(id, status) {
 
 function filterTasks() {
     const filter = document.getElementById('filterTaskStatus').value;
+    const startDate = document.getElementById('filterTaskFrom').value;
+    const endDate = document.getElementById('filterTaskTo').value;
     const rows = document.querySelectorAll('#tasksTableBody tr');
-    
+
     rows.forEach(row => {
-        if (filter === 'all' || row.dataset.status === filter) {
-            row.style.display = '';
-        } else {
-            row.style.display = 'none';
+        const rowStatus = row.dataset.status;
+        const rowDate = row.dataset.date;
+        let visible = filter === 'all' || rowStatus === filter;
+
+        if (visible && startDate) {
+            visible = rowDate >= startDate;
         }
+        if (visible && endDate) {
+            visible = rowDate <= endDate;
+        }
+
+        row.style.display = visible ? '' : 'none';
     });
 }
 
@@ -1151,7 +1225,9 @@ function filterTasks() {
 // =============================================
 function toggleSidebar() {
     const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
     sidebar.classList.toggle('active');
+    overlay?.classList.toggle('active');
 }
 
 // =============================================
@@ -1227,10 +1303,10 @@ function initializeSampleData() {
     
     // Sample Schedules
     const sampleSchedules = [
-        { id: 'sch1', city: 'الرياض', branchId: 'br1', branchName: 'فرع العليا', floorId: 'fl1', floorName: 'الدور الأرضي', roomId: 'rm1', roomName: 'قاعة الاستقبال', templateId: 'tmp1', templateName: 'تنظيف شامل للمكاتب', employeeId: 'emp3', employeeName: 'خالد سعود الدوسري', startTime: '08:00', endTime: '09:00', recurrence: 'daily' },
-        { id: 'sch2', city: 'الرياض', branchId: 'br1', branchName: 'فرع العليا', floorId: 'fl1', floorName: 'الدور الأرضي', roomId: 'rm2', roomName: 'دورة المياه - رجال', templateId: 'tmp2', templateName: 'تنظيف دورات المياه', employeeId: 'emp4', employeeName: 'عبدالرحمن فهد القحطاني', startTime: '09:00', endTime: '09:30', recurrence: 'daily' },
-        { id: 'sch3', city: 'الرياض', branchId: 'br1', branchName: 'فرع العليا', floorId: 'fl2', floorName: 'الدور الأول', roomId: 'rm5', roomName: 'غرفة الاجتماعات', templateId: 'tmp3', templateName: 'تنظيف قاعات الاجتماعات', employeeId: 'emp3', employeeName: 'خالد سعود الدوسري', startTime: '10:00', endTime: '10:30', recurrence: 'weekly' },
-        { id: 'sch4', city: 'جدة', branchId: 'br3', branchName: 'فرع الكورنيش', floorId: 'fl6', floorName: 'الدور الأرضي', roomId: 'rm8', roomName: 'المطبخ', templateId: 'tmp4', templateName: 'تنظيف المطبخ', employeeId: 'emp7', employeeName: 'تركي عبدالعزيز الحربي', startTime: '14:00', endTime: '14:45', recurrence: 'daily' }
+        { id: 'sch1', date: '2026-03-17', city: 'الرياض', branchId: 'br1', branchName: 'فرع العليا', floorId: 'fl1', floorName: 'الدور الأرضي', roomId: 'rm1', roomName: 'قاعة الاستقبال', templateId: 'tmp1', templateName: 'تنظيف شامل للمكاتب', employeeId: 'emp3', employeeName: 'خالد سعود الدوسري', startTime: '08:00', endTime: '09:00', recurrence: 'daily' },
+        { id: 'sch2', date: '2026-03-17', city: 'الرياض', branchId: 'br1', branchName: 'فرع العليا', floorId: 'fl1', floorName: 'الدور الأرضي', roomId: 'rm2', roomName: 'دورة المياه - رجال', templateId: 'tmp2', templateName: 'تنظيف دورات المياه', employeeId: 'emp4', employeeName: 'عبدالرحمن فهد القحطاني', startTime: '09:00', endTime: '09:30', recurrence: 'daily' },
+        { id: 'sch3', date: '2026-03-17', city: 'الرياض', branchId: 'br1', branchName: 'فرع العليا', floorId: 'fl2', floorName: 'الدور الأول', roomId: 'rm5', roomName: 'غرفة الاجتماعات', templateId: 'tmp3', templateName: 'تنظيف قاعات الاجتماعات', employeeId: 'emp3', employeeName: 'خالد سعود الدوسري', startTime: '10:00', endTime: '10:30', recurrence: 'weekly' },
+        { id: 'sch4', date: '2026-03-17', city: 'جدة', branchId: 'br3', branchName: 'فرع الكورنيش', floorId: 'fl6', floorName: 'الدور الأرضي', roomId: 'rm8', roomName: 'المطبخ', templateId: 'tmp4', templateName: 'تنظيف المطبخ', employeeId: 'emp7', employeeName: 'تركي عبدالعزيز الحربي', startTime: '14:00', endTime: '14:45', recurrence: 'daily' }
     ];
     saveData(STORAGE_KEYS.SCHEDULES, sampleSchedules);
     

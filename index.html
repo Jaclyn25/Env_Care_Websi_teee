@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شركة رؤية البيئة المستدامة | نظام إدارة العمليات</title>
+    <title>ENVCA | نظام إدارة العمليات</title>
     <!-- Bootstrap 5 & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -288,9 +288,9 @@
                 <path d="M30 50H70" stroke="#4DB6AC" stroke-width="8" stroke-linecap="round" />
             </svg>
             <div class="d-flex flex-column">
-                <span class="fw-bold lang-ar" style="color:var(--text-main); font-size: 0.9rem;">شركة رؤية البيئة المستدامة</span>
-                <span class="fw-bold lang-en" style="color:var(--text-main); font-size: 0.9rem;">EnvCare Company</span>
-                <span class="fw-bold" style="color:var(--text-main); font-size: 0.6rem;">Company ruyat albeeah almustadamah</span>
+                <span class="fw-bold lang-ar" style="color:var(--text-main); font-size: 0.9rem;">ENVCA</span>
+                <span class="fw-bold lang-en" style="color:var(--text-main); font-size: 0.9rem;">ENVCA</span>
+                <span class="fw-bold" style="color:var(--text-main); font-size: 0.6rem;">ENVCA</span>
             </div>
         </div>
 
@@ -318,6 +318,7 @@
             <div class="nav-item text-danger"><i class="fas fa-sign-out-alt"></i> <span class="lang-ar">تسجيل خروج</span><span class="lang-en">Logout</span></div>
         </div>
     </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
@@ -640,12 +641,26 @@
                     <i class="fas fa-plus me-2"></i><span class="lang-ar">إضافة جدول</span><span class="lang-en">Add Schedule</span>
                 </button>
             </div>
+            <div class="date-toolbar mb-3">
+                <div class="toolbar-label">
+                    <span class="lang-ar">اختر تاريخ العرض</span><span class="lang-en">Select display date</span>
+                </div>
+                <div class="toolbar-controls">
+                    <button class="btn btn-outline-secondary btn-sm" type="button" onclick="changeScheduleDate(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <div class="input-group input-group-sm date-range-group">
+                        <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                        <input type="date" class="form-control border-start-0" id="filterScheduleDate" onchange="filterSchedules()">
+                    </div>
+                    <button class="btn btn-outline-secondary btn-sm" type="button" onclick="changeScheduleDate(1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
             <div class="kpi-card p-0">
                 <div class="table-responsive">
                     <table class="data-table">
                         <thead>
                             <tr>
                                 <th>#</th>
+                                <th><span class="lang-ar">التاريخ</span><span class="lang-en">Date</span></th>
                                 <th><span class="lang-ar">الموقع</span><span class="lang-en">Location</span></th>
                                 <th><span class="lang-ar">المهمة</span><span class="lang-en">Task</span></th>
                                 <th><span class="lang-ar">الموظف</span><span class="lang-en">Employee</span></th>
@@ -671,14 +686,36 @@
         <!-- ============================================ -->
         <div id="view-tasks" class="view-section" style="display:none;">
             <div class="page-header">
-                <h5><i class="fas fa-tasks me-2 text-primary"></i><span class="lang-ar">مهام الموظفين</span><span class="lang-en">Employee Tasks</span></h5>
-                <div class="d-flex gap-2">
-                    <select class="form-select form-select-sm" style="width: auto;" id="filterTaskStatus" onchange="filterTasks()">
-                        <option value="all" data-i18n="label_all_statuses"></option>
-                        <option value="pending" data-i18n="status_pending"></option>
-                        <option value="done" data-i18n="status_done"></option>
-                        <option value="canceled" data-i18n="status_canceled"></option>
-                    </select>
+                <div>
+                    <h5><i class="fas fa-tasks me-2 text-primary"></i><span class="lang-ar">مهام الموظفين</span><span class="lang-en">Employee Tasks</span></h5>
+                    <div class="text-muted small"><span class="lang-ar">متابعة حالة المهام</span><span class="lang-en">Track Task Status</span></div>
+                </div>
+                <div class="date-toolbar">
+                    <div class="toolbar-label">
+                        <span class="lang-ar">عرض المهام حسب التاريخ</span><span class="lang-en">View tasks by date</span>
+                    </div>
+                    <div class="toolbar-controls">
+                        <button class="btn btn-outline-secondary btn-sm" type="button" onclick="shiftTaskRange(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <div class="input-group input-group-sm date-range-group">
+                            <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                            <input type="date" class="form-control border-start-0" id="filterTaskFrom" onchange="filterTasks()">
+                        </div>
+                        <div class="input-group input-group-sm date-range-group">
+                            <span class="input-group-text"><span class="lang-ar">إلى</span><span class="lang-en">To</span></span>
+                            <input type="date" class="form-control border-start-0" id="filterTaskTo" onchange="filterTasks()">
+                        </div>
+                        <button class="btn btn-primary btn-sm" type="button" onclick="filterTasks()">
+                            <i class="fas fa-search me-1"></i>
+                            <span class="lang-ar">بحث</span><span class="lang-en">Search</span>
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" type="button" onclick="shiftTaskRange(1)"><i class="fas fa-chevron-right"></i></button>
+                        <select class="form-select form-select-sm" style="width: auto;" id="filterTaskStatus" onchange="filterTasks()">
+                            <option value="all" data-i18n="label_all_statuses"></option>
+                            <option value="pending" data-i18n="status_pending"></option>
+                            <option value="done" data-i18n="status_done"></option>
+                            <option value="canceled" data-i18n="status_canceled"></option>
+                        </select>
+                    </div>
                 </div>
             </div>
             <div class="kpi-card p-0">
@@ -690,7 +727,7 @@
                                 <th><span class="lang-ar">الموقع</span><span class="lang-en">Location</span></th>
                                 <th><span class="lang-ar">الموظف المسؤول</span><span class="lang-en">Employee</span></th>
                                 <th><span class="lang-ar">اسم المهمة</span><span class="lang-en">Task Name</span></th>
-                                <th><span class="lang-ar">الوقت</span><span class="lang-en">Time</span></th>
+                                <th><span class="lang-ar">تاريخ ووقت المهمة</span><span class="lang-en">Date & Time</span></th>
                                 <th><span class="lang-ar">الحالة</span><span class="lang-en">Status</span></th>
                                 <th><span class="lang-ar">تغيير الحالة</span><span class="lang-en">Change Status</span></th>
                             </tr>
@@ -791,9 +828,15 @@
                                 <option value=""><span class="lang-ar">اختر الفرع...</span><span class="lang-en">Select Branch...</span></option>
                             </select>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label"><span class="lang-ar">اسم الدور</span><span class="lang-en">Floor Name</span></label>
-                            <input type="text" class="form-control" id="floorName" placeholder="مثال: الدور الأرضي / e.g. Ground Floor" required>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">اسم الدور (عربي)</span><span class="lang-en">Floor Name (Arabic)</span></label>
+                                <input type="text" class="form-control" id="floorNameAr" placeholder="مثال: الدور الأرضي" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">اسم الدور (English)</span><span class="lang-en">Floor Name (English)</span></label>
+                                <input type="text" class="form-control" id="floorNameEn" placeholder="e.g. Ground Floor" required>
+                            </div>
                         </div>
                         <div class="d-grid">
                             <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i><span class="lang-ar">حفظ الدور</span><span class="lang-en">Save Floor</span></button>
@@ -1025,7 +1068,7 @@
                         <!-- Task & Employee -->
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label class="form-label"><span class="lang-ar">قالب المهمة</span><span class="lang-en">Task Template</span></label>
+                                <label class="form-label"><span class="lang-ar">اسم المهمة</span><span class="lang-en">Task Name</span></label>
                                 <select class="form-select" id="scheduleTemplate" required>
                                     <option value=""><span class="lang-ar">اختر المهمة...</span><span class="lang-en">Select Task...</span></option>
                                 </select>
@@ -1039,6 +1082,12 @@
                         </div>
 
                         <!-- Time -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label"><span class="lang-ar">تاريخ المهمة</span><span class="lang-en">Schedule Date</span></label>
+                                <input type="date" class="form-control" id="scheduleDate" required>
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label"><span class="lang-ar">وقت البدء</span><span class="lang-en">Start Time</span></label>

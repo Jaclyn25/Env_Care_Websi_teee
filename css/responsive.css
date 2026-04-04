@@ -43,15 +43,26 @@
     }
 
     /* 3. Tables fix */
-    .table-responsive-mobile {
+    .table-responsive-mobile,
+    .table-responsive {
         display: block;
         width: 100%;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
 
-    table {
-        min-width: 700px; /* يمنع الجدول يضغط نفسه */
+    table,
+    .data-table,
+    table.custom-table {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .data-table td,
+    .data-table th,
+    .custom-table td,
+    .custom-table th {
+        white-space: normal;
     }
 
     /* 4. KPI / Stat Cards */
@@ -71,4 +82,85 @@
         width: 100%;
         justify-content: space-between;
     }
+
+    /* Mobile dashboard improvements */
+    .main-content {
+        margin-right: 0 !important;
+        margin-left: 0 !important;
+        width: 100%;
+        padding: 15px;
+    }
+
+    html[lang="en"] .main-content {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .sidebar {
+        width: 260px;
+        max-width: 100%;
+    }
+
+    .sidebar.active {
+        width: 260px;
+        max-width: 100%;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.45);
+        opacity: 0;
+        visibility: hidden;
+        z-index: 1040;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .sidebar-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .page-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .page-header .toolbar-controls {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .kpi-card,
+    .stat-card,
+    .date-toolbar,
+    .table-responsive {
+        width: 100%;
+    }
+
+    .table-responsive table,
+    table.custom-table,
+    .data-table {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .table-responsive-mobile {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table td,
+    .custom-table td,
+    .data-table th,
+    .custom-table th {
+        padding: 10px 8px;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
 }
+
