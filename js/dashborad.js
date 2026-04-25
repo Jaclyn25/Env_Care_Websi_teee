@@ -1244,12 +1244,22 @@ function closeSidebarOnMobile() {
 }
 
 function logout() {
-    const lang = getCurrentLang();
-    const message = lang === 'ar'
-        ? 'هل أنت متأكد أنك تريد تسجيل الخروج؟'
-        : 'Are you sure you want to logout?';
+    const modalEl = document.getElementById('logoutConfirmModal');
+    if (!modalEl || typeof bootstrap === 'undefined') {
+        confirmLogout();
+        return;
+    }
 
-    if (!confirm(message)) return;
+    const logoutModal = new bootstrap.Modal(modalEl);
+    logoutModal.show();
+}
+
+function confirmLogout() {
+    const modalEl = document.getElementById('logoutConfirmModal');
+    if (modalEl && typeof bootstrap !== 'undefined') {
+        const existing = bootstrap.Modal.getInstance(modalEl);
+        existing?.hide();
+    }
 
     localStorage.removeItem('envUserEmail');
     localStorage.removeItem('envUserName');
