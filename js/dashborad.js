@@ -305,6 +305,8 @@ function showView(viewId) {
         case 'schedules': renderSchedules(); break;
         case 'tasks': renderTasks(); break;
     }
+
+    closeSidebarOnMobile();
 }
 
 // =============================================
@@ -1230,6 +1232,30 @@ function toggleSidebar() {
     overlay?.classList.toggle('active');
 }
 
+function closeSidebarOnMobile() {
+    if (window.innerWidth > 768) return;
+
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    if (!sidebar?.classList.contains('active')) return;
+
+    sidebar.classList.remove('active');
+    overlay?.classList.remove('active');
+}
+
+function logout() {
+    const lang = getCurrentLang();
+    const message = lang === 'ar'
+        ? 'هل أنت متأكد أنك تريد تسجيل الخروج؟'
+        : 'Are you sure you want to logout?';
+
+    if (!confirm(message)) return;
+
+    localStorage.removeItem('envUserEmail');
+    localStorage.removeItem('envUserName');
+    window.location.href = 'home.html';
+}
+
 // =============================================
 // SAMPLE DATA INITIALIZATION
 // =============================================
@@ -1432,4 +1458,14 @@ document.addEventListener("DOMContentLoaded", function() {
     
     // Draw Chart with RTL/LTR support
     updateChart();
+
+    // Auto-close sidebar on mobile after selecting any menu item
+    const sidebar = document.getElementById('sidebar');
+    sidebar?.addEventListener('click', function(event) {
+        const clickedNavItem = event.target.closest('.nav-item');
+        if (!clickedNavItem) return;
+
+        // Let existing click handlers run first, then close mobile sidebar
+        setTimeout(closeSidebarOnMobile, 0);
+    });
 });

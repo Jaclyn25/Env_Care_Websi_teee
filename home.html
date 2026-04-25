@@ -427,7 +427,7 @@
     ========================================== -->
     <div id="dashboard-view">
         <!-- Sidebar -->
-        <div class="sidebar shadow-lg">
+        <div class="sidebar shadow-lg" id="sidebar">
             <div class="d-flex align-items-center gap-2 mb-5 px-2">
                 <svg class="logo-svg" style="width:35px; height:35px;" viewBox="0 0 100 100" fill="none">
                     <path d="M 91.6 32.8 A 45 45 0 1 0 91.6 67.2" stroke="#4DB6AC" stroke-width="8" fill="none" stroke-linecap="round" />
@@ -451,6 +451,8 @@
                     class="lang-en">Logout</span>
             </div>
         </div>
+        <!-- Overlay for sidebar (mobile) -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
         <!-- Main Content -->
         <div class="main-content">
